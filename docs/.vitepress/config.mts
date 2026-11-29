@@ -73,7 +73,7 @@ export default defineConfig({
             description: page.description, operatingSystem: 'Windows',
             applicationCategory: 'UtilitiesApplication', softwareVersion: app.version,
             license: repo + '/blob/main/LICENSE', downloadUrl: installer, releaseNotes: release,
-            screenshot: ['poe1-price', 'poe1-search', 'poe2-welcome'].map(file => site + 'images/' + file + '.webp'),
+            screenshot: ['poe1-warlord-price', 'poe1-search', 'poe2-welcome'].map(file => site + 'images/' + file + '.webp'),
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: release }
           }
         ]

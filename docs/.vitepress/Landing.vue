@@ -8,9 +8,9 @@ const release = repository + '/releases/tag/v' + version
 const downloads = repository + '/releases/download/v' + version + '/poe-price-checker-'
 const screens = [
   {
-    label: 'PoE1 price check', image: 'poe1-price', title: 'Price a Polaric Devastation',
-    caption: 'Compare the Opal Ring’s rolls with asking prices in the same league. At one Divine Orb or more, the chaos equivalent appears underneath.',
-    alt: 'Polaric Devastation in the Path of Exile 1 price checker, with its market estimate, modifiers and trade results.'
+    label: 'PoE1 price check', image: 'poe1-warlord-price', title: 'Price check a Warlord Astral Plate',
+    caption: 'The Warlord effect appears on the item preview. Modifier filters and trade results sit side by side. The screenshot uses sample prices.',
+    alt: 'The PoE1 Price Check tab showing the Warlord effect around Doom Carapace, an Astral Plate, with modifier filters and sample trade listings.'
   },
   {
     label: 'Item search', image: 'poe1-search', title: 'Keep a few items in view',

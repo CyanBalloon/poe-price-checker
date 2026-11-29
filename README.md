@@ -4,9 +4,9 @@
 
 [**Download for Windows x64**](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.19/poe-price-checker-setup-1.1.19.exe) · [Portable edition](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.19/poe-price-checker-1.1.19.exe) · [Website](https://poe2pricechecker.com/) · [v1.1.19 release notes](https://github.com/CyanBalloon/poe-price-checker/releases/tag/v1.1.19)
 
-[![Polaric Devastation in the Path of Exile 1 price checker, with Divine Orb and Chaos Orb values above its modifiers and trade listings](docs/public/images/poe1-price.webp)](docs/public/images/poe1-price.webp)
+[![A Warlord-influenced Astral Plate in the PoE1 Price Check tab, with modifier filters and sample trade listings](docs/public/images/poe1-warlord-price.webp)](docs/public/images/poe1-warlord-price.webp)
 
-*Polaric Devastation in PoE1. Market values in these screenshots reflect the league at the time of capture.*
+*Doom Carapace, a Warlord-influenced Astral Plate in PoE1. The Price Check screenshot uses sample prices.*
 
 ## Your first price check
 

@@ -1,8 +1,8 @@
 ---
 title: Path of Exile 1 Price Check Guide | PoE Price Checker
-description: Price a PoE1 item in Chaos Orbs or Divine Orbs. See how to compare a unique ring with trade listings and choose modifier filters for rare gear.
-socialImage: /images/poe1-price.webp
-socialImageAlt: Polaric Devastation in the PoE1 price checker with a divine estimate, a chaos equivalent and matching trade listings
+description: Price a PoE1 item in Chaos Orbs or Divine Orbs. See how to compare Warlord-influenced gear with trade listings and choose modifier filters.
+socialImage: /images/poe1-warlord-price.webp
+socialImageAlt: A Warlord-influenced Astral Plate with its modifier filters and sample trade listings in the PoE1 price checker
 ---
 
 # How to price check items in Path of Exile 1
@@ -13,9 +13,9 @@ Open [PoE Price Checker for Windows](/#download), select **PoE 1** and choose th
 
 The PoE1 market estimate uses **Chaos Orbs** for items worth less than one Divine Orb. At one divine or more, the app shows the value in **Divine Orbs** first and the chaos equivalent below. The exchange rate in the toolbar is for the selected league.
 
-[![Polaric Devastation with an estimate of 2.06 Divine Orbs, approximately 373 Chaos Orbs, and a list of asking prices](/images/poe1-price.webp)](/images/poe1-price.webp)
+[![Doom Carapace, a Warlord-influenced Astral Plate, with its modifier filters and sample trade listings](/images/poe1-warlord-price.webp)](/images/poe1-warlord-price.webp)
 
-In this capture, **Polaric Devastation** had an estimate of **2.06 divines**, or about **373 chaos**. With its critical strike roll selected, the search found listings at **2 divines**. The estimate comes from poe.ninja. The listings show what sellers are asking for rings that match the filter. Both values change as the league market moves.
+**Doom Carapace** is a Warlord-influenced Astral Plate. The base item estimate shows what the underlying base is worth. Use **Trade listings** to compare asking prices for items that match the filters you select. The screenshot uses sample prices.
 
 ## Choose which item modifiers to compare
 
