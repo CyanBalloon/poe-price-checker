@@ -36,6 +36,7 @@
         </header>
         <div ref="paneBody" class="filter-pane-body">
           <div v-if="current.id === 'drops'" class="filter-column-hint">Minimum</div>
+          <p v-if="!current.rows.length" class="criteria-notice">This item has no modifiers to filter.</p>
           <div class="filter-rows" :class="{ 'criteria-flat': current.id === 'all' }">
             <div v-for="row in current.rows" :key="row.key" :data-filter-row="row.key">
               <filter-btn-numeric v-if="row.kind === 'numeric'" :name="row.name" :filter="row.filter" :item-value="row.itemValue"
@@ -80,7 +81,7 @@ import { ModifierType } from "@/parser/modifiers";
 import { STAT_BY_REF } from "@/assets/data";
 import type { PriceCheckWidget } from "@/web/overlay/widgets";
 import { FilterTag, type ItemFilters, type StatFilter } from "./interfaces";
-import { activeLabel, buildFilterSections, initialSection } from "./filter-sections";
+import { activeLabel, buildFilterSections } from "./filter-sections";
 import FilterName from "./FilterName.vue";
 import FilterModifier from "./FilterModifier.vue";
 import FilterBtnNumeric from "./FilterBtnNumeric.vue";
@@ -110,13 +111,13 @@ const sections = computed(() => buildFilterSections(props.item, props.filters, p
       return text ? [{ key: row.key, text, section: section.id, sectionLabel: section.label }] : [];
     }),
   })));
-const sectionId = ref("");
+const sectionId = ref("all");
 const current = computed(() => sections.value.find(section => section.id === sectionId.value) ?? sections.value[0]);
 watch([() => props.item, sections], ([item, choices], previous) => {
-  if (item !== previous?.[0] || !choices.some(section => section.id === sectionId.value)) {
-    sectionId.value = initialSection(choices);
+  if (item !== previous[0] || !choices.some(section => section.id === sectionId.value)) {
+    sectionId.value = "all";
   }
-}, { immediate: true });
+});
 
 const expandedFilter = shallowRef<StatFilter | null>(null);
 const originalStats = shallowRef<StatFilter[] | null>(null);

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { init } from "@/assets/data";
 import { parseClipboard } from "@/parser";
 import { createPresets } from "@/web/price-check/filters/create-presets";
-import { activeLabel, buildFilterSections, initialSection } from "@/web/price-check/filters/filter-sections";
+import { activeLabel, buildFilterSections } from "@/web/price-check/filters/filter-sections";
 import { createTradeRequest } from "@/web/price-check/trade/pathofexile-trade";
 import { createTestCreateOptions } from "@specs/helper";
 import { RareMap, RareWithImplicit } from "@specs/Parser/items";
@@ -19,7 +19,7 @@ async function navigate(text: string, game: "poe1" | "poe2") {
 }
 
 describe("Filter section navigator", () => {
-  it("opens PoE1 map rewards and counts tier, corruption and influence in their own sections", async () => {
+  it("keeps PoE1 map rewards, tier, corruption and influence in their own sections", async () => {
     const { sections, query } = await navigate([
       "Item Class: Maps", "Rarity: Rare", "Iron Toil", "Map (Tier 16)", "--------", "Monster Level: 83",
       "Atlas Drops: +104% (augmented)", "Item Rarity: +61% (augmented)", "Monster Pack Size: +40% (augmented)",
@@ -28,7 +28,6 @@ describe("Filter section navigator", () => {
     ].join("\n"), "poe1");
     const groups = sections();
     expect(groups[0]?.id).toBe("all");
-    expect(initialSection(groups)).toBe("drops");
     const activeIn = (id: string) => groups.find(s => s.id === id)!.rows.map(activeLabel).filter(Boolean);
     expect(activeIn("map")).toEqual(["Map Tier 16", "Corrupted"]);
     expect(activeIn("influence")).toEqual(["Originator's Memories"]);
@@ -44,7 +43,6 @@ describe("Filter section navigator", () => {
     const { sections } = await navigate(RareMap.rawText, "poe2");
     const groups = sections();
     expect(groups[0]?.id).toBe("all");
-    expect(initialSection(groups)).toBe("drops");
     const idsIn = (section: string) => groups.find(s => s.id === section)!.rows.flatMap(row => row.kind === "modifier" ? row.filter.tradeId : []);
     expect(idsIn("map")).toContain("item.map_revives");
     expect(idsIn("drops")).toContain("item.map_drop_chance");
@@ -55,7 +53,6 @@ describe("Filter section navigator", () => {
     const { sections } = await navigate(RareWithImplicit.rawText, "poe2");
     const groups = sections();
     expect(groups[0]?.id).toBe("all");
-    expect(initialSection(groups)).toMatch(/^group-(prefix|suffix)$/);
     expect(groups.map(s => s.label)).toEqual(expect.arrayContaining(["Implicit", "Prefix", "Suffix", "Item properties", "View all mods"]));
     expect(groups.some(s => ["map", "drops", "influence", "rooms", "gem"].includes(s.id))).toBe(false);
     const strength = groups.find(s => s.label === "Suffix")!.rows.find(row => row.kind === "modifier" && row.filter.statRef === "# to Strength");
@@ -67,13 +64,18 @@ describe("Filter section navigator", () => {
     expect(all.some(row => row.kind === "modifier" && row.filter === strength.filter)).toBe(true);
   });
 
-  it("opens the room filters on a Chronicle and gem levels on a skill gem", async () => {
+  it("keeps room filters and gem levels accessible alongside View all mods", async () => {
     const temple = await navigate(["Item Class: Misc Map Items", "Rarity: Currency", "Chronicle of Atzoatl", "--------",
       "Area Level: 83", "--------", "Open Rooms:", "Atlas of Worlds (Tier 3)", "Obstructed Rooms:", "Apex of Atzoatl"].join("\n"), "poe1");
-    expect(initialSection(temple.sections())).toBe("rooms");
+    expect(temple.sections()[0]?.id).toBe("all");
     expect(temple.sections().find(s => s.id === "rooms")!.rows.map(activeLabel)).toContain("Apex of Atzoatl Open room");
     const gem = await navigate("Item Class: Skill Gems\nRarity: Gem\nRighteous Fire\n--------\nSpell, AoE, Fire\nLevel: 20 (Max)\nQuality: +20%", "poe1");
-    expect(initialSection(gem.sections())).toBe("gem");
+    expect(gem.sections()[0]?.id).toBe("all");
     expect(gem.sections().find(s => s.id === "gem")!.rows.some(row => row.key === "gem-level")).toBe(true);
+  });
+
+  it("keeps View all mods available when the item has no modifiers", async () => {
+    const { sections } = await navigate("Item Class: Maps\nRarity: Normal\nMap (Tier 16)\n--------\nItem Level: 83", "poe1");
+    expect(sections()[0]).toEqual({ id: "all", label: "View all mods", rows: [] });
   });
 });

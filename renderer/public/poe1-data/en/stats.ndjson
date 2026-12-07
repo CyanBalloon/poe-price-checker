@@ -10161,10 +10161,10 @@
 {"better":1,"matchers":[{"string":"Allies within 6 metres have #% to Critical Strike Multiplier per 100 Dexterity you have"}],"ref":"Nearby Allies have +#% to Critical Strike Multiplier per 100 Dexterity you have","trade":{"ids":{"explicit":["explicit.stat_1438488526"]}}}
 {"better":1,"matchers":[{"string":"Allies within 7.5 metres gain #% increased Damage"}],"ref":"Nearby allies gain #% increased Damage","trade":{"ids":{"explicit":["explicit.stat_3175679225"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains a buried Apex Sentinel"}],"ref":"Area contains a buried Apex Sentinel","trade":{"ids":{"explicit":["explicit.stat_2788592463"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains a buried Pandemonium Sentinel"}],"ref":"Area contains a buried Pandemonium Sentinel","trade":{"ids":{"explicit":["explicit.stat_70969043"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains a buried Pandemonium Sentinel"}],"ref":"Area contains a buried Pandemonium Sentinel","trade":{"ids":{"explicit":["explicit.stat_70969043"],"fractured":["fractured.stat_70969043"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains a buried Stalker Sentinel"}],"ref":"Area contains a buried Stalker Sentinel","trade":{"ids":{"explicit":["explicit.stat_2712450522"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains a Mirage"}],"ref":"Area contains a Mirage","trade":{"ids":{"enchant":["enchant.stat_2436559047"],"explicit":["explicit.stat_2436559047"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains a Mirror of Delirium"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains a Mirror of Delirium"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"],"fractured":["fractured.stat_2398157267"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains an Evocator of Beidat"}],"ref":"Area contains an Evocator of Beidat","trade":{"ids":{"explicit":["explicit.stat_260515856"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains an Evocator of Ghorr"}],"ref":"Area contains an Evocator of Ghorr","trade":{"ids":{"explicit":["explicit.stat_1290924623"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Area contains an Evocator of K'Tash"}],"ref":"Area contains an Evocator of K'Tash","trade":{"ids":{"explicit":["explicit.stat_2896557935"]}}}
@@ -10346,7 +10346,7 @@
 {"better":1,"matchers":[{"string":"Grants Level # ​Summon Greater Harbinger of the Arcane"},{"string":"Grants ​Summon Greater Harbinger of the Arcane","value":1}],"ref":"Grants Level # Summon Greater Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_293985888"]}}}
 {"better":1,"matchers":[{"string":"Grants Level # ​Summon Greater Harbinger of Time"},{"string":"Grants ​Summon Greater Harbinger of Time","value":1}],"ref":"Grants Level # Summon Greater Harbinger of Time","trade":{"ids":{"explicit":["explicit.effect_1633788232"]}}}
 {"better":1,"matchers":[{"string":"Grants Level # ​Summon Harbinger of Brutality"},{"string":"Grants ​Summon Harbinger of Brutality","value":1}],"ref":"Grants Level # Summon Harbinger of Brutality","trade":{"ids":{"explicit":["explicit.effect_1659734482"]}}}
-{"better":1,"matchers":[{"string":"Grants Level # ​Summon Harbinger of Directions"},{"string":"Grants ​Summon Harbinger of Directions","value":1}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"]}}}
+{"better":1,"matchers":[{"string":"Grants Level # ​Summon Harbinger of Directions"},{"string":"Grants ​Summon Harbinger of Directions","value":1}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"],"implicit":["implicit.effect_2959432267"]}}}
 {"better":1,"matchers":[{"string":"Grants Level # ​Summon Harbinger of Focus"},{"string":"Grants ​Summon Harbinger of Focus","value":1}],"ref":"Grants Level # Summon Harbinger of Focus","trade":{"ids":{"explicit":["explicit.effect_4121000032"],"implicit":["implicit.effect_4121000032"]}}}
 {"better":1,"matchers":[{"string":"Grants Level # ​Summon Harbinger of Storms"},{"string":"Grants ​Summon Harbinger of Storms","value":1}],"ref":"Grants Level # Summon Harbinger of Storms","trade":{"ids":{"explicit":["explicit.effect_668260863"]}}}
 {"better":1,"matchers":[{"string":"Grants Level # ​Summon Harbinger of the Arcane"},{"string":"Grants ​Summon Harbinger of the Arcane","value":1}],"ref":"Grants Level # Summon Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_1954139129"]}}}
@@ -12394,7 +12394,7 @@
 {"better":1,"matchers":[{"string":"Deified"}],"ref":"Deified","trade":{"ids":{"enchant":["enchant.stat_2987875489"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Bars fill #% faster"}],"ref":"Delirium Reward Bars fill #% faster","trade":{"ids":{"enchant":["enchant.stat_4139181362"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Bars fill #% faster in your Maps"}],"ref":"Delirium Reward Bars fill #% faster","trade":{"ids":{"enchant":["enchant.stat_4139181362"]}}}
-{"better":1,"matchers":[{"string":"Delirium Reward Type: Abyss Items"}],"ref":"Delirium Reward Type: Abyss Items","trade":{"ids":{"enchant":["enchant.delirium_reward_abyss"]}}}
+{"better":1,"matchers":[{"string":"Delirium Reward Type: Abyss Items"}],"ref":"Delirium Reward Type: Abyss Items","trade":{"ids":{"enchant":["enchant.delirium_reward_abyss"],"explicit":["explicit.delirium_reward_abyss"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Armour"}],"ref":"Delirium Reward Type: Armour","trade":{"ids":{"enchant":["enchant.delirium_reward_armour"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Blight Items"}],"ref":"Delirium Reward Type: Blight Items","trade":{"ids":{"enchant":["enchant.delirium_reward_blight"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Breach Items"}],"ref":"Delirium Reward Type: Breach Items","trade":{"ids":{"enchant":["enchant.delirium_reward_breach"]}}}
@@ -12406,7 +12406,7 @@
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Fossils"}],"ref":"Delirium Reward Type: Fossils","trade":{"ids":{"enchant":["enchant.delirium_reward_fossils"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Gems"}],"ref":"Delirium Reward Type: Gems","trade":{"ids":{"enchant":["enchant.delirium_reward_gems"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Jewellery"}],"ref":"Delirium Reward Type: Jewellery","trade":{"ids":{"enchant":["enchant.delirium_reward_trinkets"]}}}
-{"better":1,"matchers":[{"string":"Delirium Reward Type: Labyrinth Items"}],"ref":"Delirium Reward Type: Labyrinth Items","trade":{"ids":{"enchant":["enchant.delirium_reward_labyrinth"]}}}
+{"better":1,"matchers":[{"string":"Delirium Reward Type: Labyrinth Items"}],"ref":"Delirium Reward Type: Labyrinth Items","trade":{"ids":{"enchant":["enchant.delirium_reward_labyrinth"],"explicit":["explicit.delirium_reward_labyrinth"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Legion Items"}],"ref":"Delirium Reward Type: Legion Items","trade":{"ids":{"enchant":["enchant.delirium_reward_incubators"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Map Items"}],"ref":"Delirium Reward Type: Map Items","trade":{"ids":{"enchant":["enchant.delirium_reward_maps"]}}}
 {"better":1,"matchers":[{"string":"Delirium Reward Type: Miscellaneous Items"}],"ref":"Delirium Reward Type: Miscellaneous Items","trade":{"ids":{"enchant":["enchant.delirium_reward_generic"]}}}
@@ -13341,7 +13341,7 @@
 {"better":1,"matchers":[{"string":"Grants Summon Greater Harbinger of Time"}],"ref":"Grants Level # Summon Greater Harbinger of Time","trade":{"ids":{"explicit":["explicit.effect_1633788232"]}}}
 {"better":1,"matchers":[{"string":"Grants Summon Greater Harbinger of the Arcane"}],"ref":"Grants Level # Summon Greater Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_293985888"]}}}
 {"better":1,"matchers":[{"string":"Grants Summon Harbinger of Brutality"}],"ref":"Grants Level # Summon Harbinger of Brutality","trade":{"ids":{"explicit":["explicit.effect_1659734482"]}}}
-{"better":1,"matchers":[{"string":"Grants Summon Harbinger of Directions"}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"]}}}
+{"better":1,"matchers":[{"string":"Grants Summon Harbinger of Directions"}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"],"implicit":["implicit.effect_2959432267"]}}}
 {"better":1,"matchers":[{"string":"Grants Summon Harbinger of Focus"}],"ref":"Grants Level # Summon Harbinger of Focus","trade":{"ids":{"explicit":["explicit.effect_4121000032"],"implicit":["implicit.effect_4121000032"]}}}
 {"better":1,"matchers":[{"string":"Grants Summon Harbinger of Storms"}],"ref":"Grants Level # Summon Harbinger of Storms","trade":{"ids":{"explicit":["explicit.effect_668260863"]}}}
 {"better":1,"matchers":[{"string":"Grants Summon Harbinger of Time"}],"ref":"Grants Level # Summon Harbinger of Time","trade":{"ids":{"explicit":["explicit.effect_1315696378"]}}}
@@ -14002,7 +14002,7 @@
 {"better":1,"matchers":[{"string":"Your Maps contain # additional Clusters of Mysterious Barrels"}],"ref":"Area contains # additional Clusters of Mysterious Barrels","trade":{"ids":{"explicit":["explicit.stat_2343561786"]}}}
 {"better":1,"matchers":[{"string":"Your Maps contain # additional packs of Elder Fiends"}],"ref":"Area contains # additional packs of Elder Fiends","trade":{"ids":{"explicit":["explicit.stat_2608186870"]}}}
 {"better":1,"matchers":[{"string":"Your Maps contain Creeping Agony"}],"ref":"Area contains Malachai's Creeping Agony","trade":{"ids":{"explicit":["explicit.stat_2482214457"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"Your Maps contain a Mirror of Delirium"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"Your Maps contain a Mirror of Delirium"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"],"fractured":["fractured.stat_2398157267"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Your Maps contain an additional Harbinger"}],"ref":"Area contains an additional Harbinger","trade":{"ids":{"explicit":["explicit.stat_504850499"],"implicit":["implicit.stat_504850499"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Your Maps contain an additional Magic Monster pack"}],"ref":"Area contains an additional Magic Monster pack","trade":{"ids":{"explicit":["explicit.stat_581013336"],"implicit":["implicit.stat_581013336"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"Your Maps contain an additional pack with a Rare monster"}],"ref":"Area contains an additional pack with a Rare monster","trade":{"ids":{"explicit":["explicit.stat_2810286377"],"implicit":["implicit.stat_2810286377"]}}}

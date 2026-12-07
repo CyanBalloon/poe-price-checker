@@ -25,6 +25,7 @@ await withOffscreenApp(exe, async ({ page, window: nativeWindow }) => {
   await page.route(/\/api\/trade2?\/data\/leagues/, route => route.fulfill({
     json: { result: [{ id: "Standard", text: "Standard", realm: "pc" }] },
   }));
+  await page.getByRole("combobox", { name: "Game", exact: true }).waitFor();
   await page.reload();
   const observer = new WebSocket(new URL("/events", page.url().replace(/^http/, "ws")));
   let otherUpdates = 0;
@@ -45,6 +46,11 @@ await withOffscreenApp(exe, async ({ page, window: nativeWindow }) => {
         const visible = await page.locator("main").innerText();
         throw new Error(game + " did not display " + name + ": " + visible.slice(0, 800), { cause: error });
       }
+      const allMods = page.getByRole("tab", { name: "View all mods", exact: true });
+      assert.equal(await allMods.getAttribute("aria-selected"), "true", game + " should start on View all mods");
+      const properties = page.locator('.price-results [data-section="properties"]');
+      await properties.click();
+      assert.equal(await properties.getAttribute("aria-selected"), "true", game + " should accept another tab");
     }
     await check("Doom Reach", false);
     const brand = await page.locator(".trade-brand span").boundingBox();

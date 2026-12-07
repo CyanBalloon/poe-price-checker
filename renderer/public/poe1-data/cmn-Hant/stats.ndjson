@@ -10215,10 +10215,10 @@
 {"anointments":[{"oils":"2,3,5","roll":1}],"better":0,"matchers":[{"string":"配置 飽經風霜的獵手"}],"ref":"Allocates Weathered Hunter","trade":{"ids":{"enchant":["enchant.stat_2954116742|52230"]}}}
 {"anointments":[{"oils":"1,5,11","roll":1}],"better":0,"matchers":[{"string":"配置 破壞球"}],"ref":"Allocates Wrecking Ball","trade":{"ids":{"enchant":["enchant.stat_2954116742|49318"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一名埋藏的巔峰守望"}],"ref":"Area contains a buried Apex Sentinel","trade":{"ids":{"explicit":["explicit.stat_2788592463"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一名埋藏的騷動守望"}],"ref":"Area contains a buried Pandemonium Sentinel","trade":{"ids":{"explicit":["explicit.stat_70969043"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一名埋藏的騷動守望"}],"ref":"Area contains a buried Pandemonium Sentinel","trade":{"ids":{"explicit":["explicit.stat_70969043"],"fractured":["fractured.stat_70969043"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一名埋藏的纏擾守望"}],"ref":"Area contains a buried Stalker Sentinel","trade":{"ids":{"explicit":["explicit.stat_2712450522"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一座蜃景"}],"ref":"Area contains a Mirage","trade":{"ids":{"enchant":["enchant.stat_2436559047"],"explicit":["explicit.stat_2436559047"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一面譫妄之鏡"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一面譫妄之鏡"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"],"fractured":["fractured.stat_2398157267"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一名貝達特召喚者"}],"ref":"Area contains an Evocator of Beidat","trade":{"ids":{"explicit":["explicit.stat_260515856"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一名戈沃召喚者"}],"ref":"Area contains an Evocator of Ghorr","trade":{"ids":{"explicit":["explicit.stat_1290924623"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"區域內含有一名克塔什召喚者"}],"ref":"Area contains an Evocator of K'Tash","trade":{"ids":{"explicit":["explicit.stat_2896557935"]}}}
@@ -10400,7 +10400,7 @@
 {"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚高階奧術神諭"},{"string":"賦予 ​召喚高階奧術神諭","value":1}],"ref":"Grants Level # Summon Greater Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_293985888"]}}}
 {"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚高階時空神諭"},{"string":"賦予 ​召喚高階時空神諭","value":1}],"ref":"Grants Level # Summon Greater Harbinger of Time","trade":{"ids":{"explicit":["explicit.effect_1633788232"]}}}
 {"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚暴虐神諭"},{"string":"賦予 ​召喚暴虐神諭","value":1}],"ref":"Grants Level # Summon Harbinger of Brutality","trade":{"ids":{"explicit":["explicit.effect_1659734482"]}}}
-{"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚象限神諭"},{"string":"賦予 ​召喚象限神諭","value":1}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"]}}}
+{"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚象限神諭"},{"string":"賦予 ​召喚象限神諭","value":1}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"],"implicit":["implicit.effect_2959432267"]}}}
 {"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚專注神諭"},{"string":"賦予 ​召喚專注神諭","value":1}],"ref":"Grants Level # Summon Harbinger of Focus","trade":{"ids":{"explicit":["explicit.effect_4121000032"],"implicit":["implicit.effect_4121000032"]}}}
 {"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚風暴神諭"},{"string":"賦予 ​召喚風暴神諭","value":1}],"ref":"Grants Level # Summon Harbinger of Storms","trade":{"ids":{"explicit":["explicit.effect_668260863"]}}}
 {"better":1,"matchers":[{"string":"賦予等級 # 的 ​召喚奧術神諭"},{"string":"賦予 ​召喚奧術神諭","value":1}],"ref":"Grants Level # Summon Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_1954139129"]}}}
@@ -12774,11 +12774,11 @@
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：戰亂之物"}],"ref":"譫妄獎勵類型：戰亂之物","trade":{"ids":{"enchant":["enchant.delirium_reward_incubators"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：探險之物"}],"ref":"譫妄獎勵類型：探險之物","trade":{"ids":{"enchant":["enchant.delirium_reward_perandus"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：武器"}],"ref":"譫妄獎勵類型：武器","trade":{"ids":{"enchant":["enchant.delirium_reward_weapon"]}}}
-{"better":1,"matchers":[{"string":"譫妄獎勵類型：深淵之物"}],"ref":"譫妄獎勵類型：深淵之物","trade":{"ids":{"enchant":["enchant.delirium_reward_abyss"]}}}
+{"better":1,"matchers":[{"string":"譫妄獎勵類型：深淵之物"}],"ref":"譫妄獎勵類型：深淵之物","trade":{"ids":{"enchant":["enchant.delirium_reward_abyss"],"explicit":["explicit.delirium_reward_abyss"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：精髓"}],"ref":"譫妄獎勵類型：精髓","trade":{"ids":{"enchant":["enchant.delirium_reward_essences"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：裂痕之物"}],"ref":"譫妄獎勵類型：裂痕之物","trade":{"ids":{"enchant":["enchant.delirium_reward_breach"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：護甲"}],"ref":"譫妄獎勵類型：護甲","trade":{"ids":{"enchant":["enchant.delirium_reward_armour"]}}}
-{"better":1,"matchers":[{"string":"譫妄獎勵類型：迷宮之物"}],"ref":"譫妄獎勵類型：迷宮之物","trade":{"ids":{"enchant":["enchant.delirium_reward_labyrinth"]}}}
+{"better":1,"matchers":[{"string":"譫妄獎勵類型：迷宮之物"}],"ref":"譫妄獎勵類型：迷宮之物","trade":{"ids":{"enchant":["enchant.delirium_reward_labyrinth"],"explicit":["explicit.delirium_reward_labyrinth"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：通貨"}],"ref":"譫妄獎勵類型：通貨","trade":{"ids":{"enchant":["enchant.delirium_reward_currency"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：雜物"}],"ref":"譫妄獎勵類型：雜物","trade":{"ids":{"enchant":["enchant.delirium_reward_generic"]}}}
 {"better":1,"matchers":[{"string":"譫妄獎勵類型：飾品"}],"ref":"譫妄獎勵類型：飾品","trade":{"ids":{"enchant":["enchant.delirium_reward_trinkets"]}}}
@@ -13047,7 +13047,7 @@
 {"better":1,"matchers":[{"string":"你的地圖有 #% 機率含有 1 個額外侵略頭目"}],"ref":"你的地圖有 #% 機率含有 1 個額外侵略頭目","trade":{"ids":{"explicit":["explicit.stat_2059168182"]}}}
 {"better":1,"matchers":[{"string":"你的地圖有 #% 機率含有 1 個額外神諭"}],"ref":"你的地圖有 #% 機率含有 1 個額外神諭","trade":{"ids":{"explicit":["explicit.stat_266448395"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"你的地圖有 #% 機率含有卡迪羅．普蘭德斯"}],"ref":"Area has a #% chance to contain Cadiro Perandus","trade":{"ids":{"explicit":["explicit.stat_3788235244"],"implicit":["implicit.stat_3788235244"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"你的地圖有 1 個譫妄之鏡"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"你的地圖有 1 個譫妄之鏡"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"],"fractured":["fractured.stat_2398157267"]}}}
 {"better":1,"matchers":[{"string":"你的地圖額外含有一道不穩定的裂痕"}],"ref":"Area contains an additional unstable Breach","trade":{"ids":{"explicit":["explicit.stat_1385280440"]}}}
 {"better":1,"matchers":[{"string":"你的戰吼開啟保險箱"}],"ref":"你的戰吼開啟保險箱","trade":{"ids":{"explicit":["explicit.stat_3452963763"]}}}
 {"better":1,"matchers":[{"string":"你的火焰傷害可以感電"}],"ref":"你的火焰傷害可以感電","trade":{"ids":{"explicit":["explicit.stat_932096321"]}}}
@@ -14176,7 +14176,7 @@
 {"better":1,"matchers":[{"string":"賦予 召喚專注神諭"}],"ref":"Grants Level # Summon Harbinger of Focus","trade":{"ids":{"explicit":["explicit.effect_4121000032"],"implicit":["implicit.effect_4121000032"]}}}
 {"better":1,"matchers":[{"string":"賦予 召喚時空神諭"}],"ref":"Grants Level # Summon Harbinger of Time","trade":{"ids":{"explicit":["explicit.effect_1315696378"]}}}
 {"better":1,"matchers":[{"string":"賦予 召喚暴虐神諭"}],"ref":"Grants Level # Summon Harbinger of Brutality","trade":{"ids":{"explicit":["explicit.effect_1659734482"]}}}
-{"better":1,"matchers":[{"string":"賦予 召喚象限神諭"}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"]}}}
+{"better":1,"matchers":[{"string":"賦予 召喚象限神諭"}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"],"implicit":["implicit.effect_2959432267"]}}}
 {"better":1,"matchers":[{"string":"賦予 召喚風暴神諭"}],"ref":"Grants Level # Summon Harbinger of Storms","trade":{"ids":{"explicit":["explicit.effect_668260863"]}}}
 {"better":1,"matchers":[{"string":"賦予 召喚高階奧術神諭"}],"ref":"Grants Level # Summon Greater Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_293985888"]}}}
 {"better":1,"matchers":[{"string":"賦予 召喚高階專注神諭"}],"ref":"Grants Level # Summon Greater Harbinger of Focus","trade":{"ids":{"explicit":["explicit.effect_1795027869"],"implicit":["implicit.effect_1795027869"]}}}

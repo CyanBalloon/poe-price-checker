@@ -1445,6 +1445,8 @@ function parseSentinelCharge(section: string[], item: ParsedItem) {
 }
 
 function normalizeItemStateName(item: ParserState) {
+  // A localized Viscera name can begin with the same word as a synthesis label.
+  if (!item.rarity && itemCatalogue.value.visceraByName.has(item.name)) return;
   const key = item.baseType ? "baseType" : "name";
   const name = item[key]!;
   const vestigial = _$.VESTIGIAL_NAME?.exec(name);

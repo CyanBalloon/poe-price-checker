@@ -56,21 +56,6 @@ export function activeLabel(row: FilterRow): string | undefined {
   }
 }
 
-export function initialSection(sections: readonly FilterSection[]) {
-  const drops = sections.find(section => section.id === "drops");
-  if (drops) return drops.id;
-  if (sections.some(section => section.id === "map")) {
-    const influence = sections.find(section => section.id === "influence" && section.rows.some(row => row.kind === "modifier" || (row.kind === "choice" && row.filter)));
-    return influence?.id ?? "map";
-  }
-  for (const id of ["rooms", "gem"]) {
-    if (sections.some(section => section.id === id)) return id;
-  }
-  const affixes = sections.filter(section => section.id.startsWith("group-") && !["Pseudo stats", "Base", "Implicit"].includes(section.label));
-  return (affixes.find(section => section.rows.some(row => activeLabel(row))) ?? affixes[0])?.id ??
-    sections.find(section => section.id === "influence")?.id ?? "properties";
-}
-
 export function buildFilterSections(item: ParsedItem, filters: ItemFilters, stats: readonly StatFilter[], isPoe1: boolean, t: Translate): FilterSection[] {
   const isMap = item.category === ItemCategory.Map || item.category === ItemCategory.Waystone;
   const map: FilterRow[] = [];
@@ -157,5 +142,5 @@ export function buildFilterSections(item: ParsedItem, filters: ItemFilters, stat
     ...groups,
     { id: "unavailable", label: "Unavailable mods", rows: unavailable },
     { id: "properties", label: "Item properties", rows: properties },
-  ].filter(section => section.rows.length);
+  ].filter(section => section.id === "all" || section.rows.length);
 }

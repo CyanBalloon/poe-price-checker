@@ -37,6 +37,17 @@ interface StatString {
   unscalable: boolean;
 }
 
+interface StatRollMatch {
+  roll: number;
+  decimal: boolean;
+  bounds?: { min: number; max: number };
+}
+
+interface StatCombination {
+  stat: string;
+  values: StatRollMatch[];
+}
+
 export function* linesToStatStrings(
   lines: string[],
 ): Generator<StatString, string[], boolean> {
@@ -100,15 +111,10 @@ const PLACEHOLDER_MAP = [
   ],
 ];
 
-function* _statPlaceholderGenerator(stat: string) {
-  const matches: Array<{
-    roll: number;
-    rollStr: string;
-    decimal: boolean;
-    bounds?: { min: number; max: number };
-  }> = [];
+function* _statPlaceholderGenerator(stat: string): Generator<StatCombination> {
+  const matches: Array<StatRollMatch & { rollStr: string }> = [];
   const withPlaceholders = stat
-    .replace(/\(\)/gm, "") // when GGG didn't provide advanced desc, like in "Passives in Radius of Wicked Ward() can be Allocated"
+    .replace(/\((?:\.{3}|…)?\)|（(?:\.{3}|…)?）/g, "") // Empty or abbreviated clipboard annotations
     .replace(
       /(?<value>(?<!\d|\))[+-]?\d+(?:\.\d+)?)(?:\((?<min>.[^)-]*)(?:-(?<max>[^)]+))?\))?/gm,
       (_, roll: string, min?: string, max?: string) => {
@@ -151,11 +157,7 @@ function* _statPlaceholderGenerator(stat: string) {
 
       yield {
         stat: replaced,
-        values: matches.filter(
-          (_, idx) => !replacements.includes(idx),
-        ) as Array<
-          Pick<(typeof matches)[number], "roll" | "bounds" | "decimal">
-        >,
+        values: matches.filter((_, idx) => !replacements.includes(idx)),
       };
     }
   }
@@ -163,6 +165,12 @@ function* _statPlaceholderGenerator(stat: string) {
   // fallback to exact stat text, without any placeholders
   // N # -> max 0 #
   yield { stat, values: [] };
+
+  // Clipboard skill links can contain a zero-width space before the name.
+  // Try the original text first because some translations already include it.
+  if (stat.includes("\u200b")) {
+    yield* _statPlaceholderGenerator(stat.replaceAll("\u200b", ""));
+  }
 }
 
 function hasTradeIdForType(
@@ -244,20 +252,7 @@ export function tryParseTranslation(
 
 function parseRoll(
   found: { matcher: StatMatcher; stat: Stat },
-  combination: {
-    stat: string;
-    values: Array<
-      Pick<
-        {
-          roll: number;
-          rollStr: string;
-          decimal: boolean;
-          bounds?: { min: number; max: number };
-        },
-        "roll" | "bounds" | "decimal"
-      >
-    >;
-  },
+  combination: StatCombination,
   stat: StatString,
 ): ParsedStat["roll"] {
   const values = combination.values.length > 1 ? combination.values.map(value => value.roll) : undefined;

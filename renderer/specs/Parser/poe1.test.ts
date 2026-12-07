@@ -1,6 +1,6 @@
 import { parseClipboard } from "@/parser";
 import { AppConfig } from "@/web/Config";
-import { init, switchGameData, itemCatalogue, CLIENT_STRINGS, ITEM_BY_REF, TRADE_TAG_TO_REF } from "@/assets/data/index";
+import { init, switchGameData, itemCatalogue, CLIENT_STRINGS, ITEM_BY_REF, STAT_BY_MATCH_STR, TRADE_TAG_TO_REF } from "@/assets/data/index";
 import { indexCatalogue, searchCatalogue } from "@/assets/data/item-catalogue";
 import { exchangeItem } from "@/web/item-search/exchange-item";
 import { getDetailsId } from "@/web/price-check/trends/getDetailsId";
@@ -93,6 +93,53 @@ describe("POE1 Parser", () => {
 
     for (const stat of stats) stat.disabled = stat !== filter;
     const query = createTradeRequest(filters, stats, item).query;
+    expect(query.stats[0].filters).toContainEqual(expect.objectContaining({ id, disabled: false }));
+  });
+
+  it.each([
+    ["Ethereal Knives", "(...)", "explicit.indexable_skill_80"],
+    ["Arctic Armour", "(…)", "explicit.indexable_skill_81"],
+    ["Ethereal Knives", "", "explicit.indexable_skill_80"],
+  ])("searches Replica Dragonfang's Flight for the copied %s gem modifier with marker %s", (skill, marker, id) => {
+    const item = parseClipboard(`Item Class: Amulets
+Rarity: Unique
+Replica Dragonfang's Flight
+Onyx Amulet
+--------
+Requirements:
+Level: 56
+--------
+Item Level: 85
+--------
+Allocates Essence Infusion (enchant)
+--------
+{ Implicit Modifier — Attribute }
++14(10-16) to all Attributes
+(Attributes are Strength, Dexterity, and Intelligence)
+--------
+{ Unique Modifier }
++3 to Level of all ${skill}${marker} Gems
+{ Unique Modifier — Elemental, Resistance }
++6(5-10)% to all Elemental Resistances
+{ Unique Modifier }
+7(5-10)% increased Reservation Efficiency of Skills
+{ Unique Modifier }
+Items and Gems have 10(10-5)% reduced Attribute Requirements
+(Attributes are Strength, Dexterity, and Intelligence)
+--------
+"Did we make this? Why do we have no record of it?
+We were warned that there would be consequences..."
+- Administrator Qotra`)._unsafeUnwrap();
+    expect(item.unknownModifiers).toEqual([]);
+    const { active, presets } = createPresets(item, {
+      ...options, searchStatRange: 10, defaultAllSelected: false, includeSourceModifiers: true,
+    });
+    const { filters, stats } = presets.find(preset => preset.id === active)!;
+    expect(stats.find(stat => stat.tradeId.includes(id))).toMatchObject({
+      disabled: false, roll: { value: 3 },
+    });
+    const { query } = createTradeRequest(filters, stats, item);
+    expect(query.name).toBe("Replica Dragonfang's Flight");
     expect(query.stats[0].filters).toContainEqual(expect.objectContaining({ id, disabled: false }));
   });
 
@@ -321,8 +368,8 @@ Corrupted`)._unsafeUnwrap();
 
   function visceraClipboard(name: string, slot: string, mod: string, advanced = true) {
     return [
-      "Item Class: Viscera\n" + name, slot, "Item Level: 83",
-      (advanced ? "{ Implicit Modifier }\n" : "") + mod,
+      CLIENT_STRINGS.ITEM_CLASS + "Viscera\n" + name, slot, CLIENT_STRINGS.ITEM_LEVEL + "83",
+      (advanced ? "{ " + CLIENT_STRINGS.IMPLICIT_MODIFIER + " }\n" : "") + mod,
       "Take this to the Wickerman in a town or hideout to attach it.",
     ].join("\n--------\n");
   }
@@ -352,38 +399,97 @@ Corrupted`)._unsafeUnwrap();
       .toContainEqual(expect.objectContaining({ id, disabled: true }));
   });
 
-  it("recognizes and selects every bundled Viscera implicit with plain clipboard text", () => {
+  it("searches all three copied implicits on the Coven Queen's Crown", () => {
+    const item = parseClipboard(`Item Class: Viscera
+Coven Queen's Crown
+--------
+Head
+--------
+Item Level: 85
+--------
+{ Implicit Modifier }
+Increases and Reductions to Light Radius also apply to Life Regeneration Rate at 8(8-12)% value
+{ Implicit Modifier }
+8(8-10)% increased bonuses gained from Equipped Gloves
+{ Implicit Modifier }
+Trigger Level 1 \u200bLesser Raise Spiders on Kill
+--------
+Sinew cleft from bone, the crown was placed atop her head,
+eyes alight with shadow. In the gloom, the gathered witches
+whispered reverence to the first and last Queen of Umbra.
+--------
+Take this to the Wickerman in a town or hideout to attach it.`)._unsafeUnwrap();
+    expect(item.unknownModifiers).toEqual([]);
+    const { presets: [{ filters, stats }] } = createPresets(item, {
+      ...options, searchStatRange: 10, defaultAllSelected: false, includeSourceModifiers: true,
+    });
+    const ids = ["implicit.stat_3708520172", "implicit.stat_3971521684", "implicit.stat_32458272"];
+    const implicits = groupModifierFilters(stats, item.rarity).find(group => group.label === "Implicit");
+    expect(implicits?.filters.filter(filter => !filter.disabled).flatMap(filter => filter.tradeId)).toEqual(ids);
+    const query = createTradeRequest(filters, stats, item).query;
+    expect(query.type).toBe("Coven Queen's Crown");
+    expect(query.stats[0].filters.filter(filter => !filter.disabled).map(filter => filter.id)).toEqual(ids);
+    expect(query.stats[0].filters).toContainEqual(expect.objectContaining({ id: ids[2], value: { min: 100 }, disabled: false }));
+  });
+
+  it.each(["en", "ru", "ko", "cmn-Hant"])("recognizes and selects every bundled Viscera implicit in %s", async language => {
+    await switchGameData("poe1", language);
+    try {
+      checkVisceraCatalogue();
+    } finally {
+      if (language !== "en") await switchGameData("poe1", "en");
+    }
+  });
+
+  function checkVisceraCatalogue() {
     const catalogue = [...itemCatalogue.value.entries.values()].filter(item => item.viscera);
     expect(new Set(catalogue.map(item => item.viscera!.base)).size).toBe(164);
     expect(catalogue).toHaveLength(426);
     const failures: string[] = [];
     for (const entry of catalogue) {
       for (const implicit of entry.viscera!.implicits) {
-        const rolled = implicit.text.replace(/\((-?\d+(?:\.\d+)?)–-?\d+(?:\.\d+)?\)/g, "$1");
-        const item = parseClipboard(visceraClipboard(entry.name, entry.viscera!.slot, rolled, false)).unwrapOr(null);
-        if (item?.info.refName !== entry.refName || item.unknownModifiers.length || !item.statsByType.length ||
-          item.statsByType.some(stat => stat.type !== "implicit" || !stat.stat.trade.ids.implicit?.length) ||
-          getDetailsId(item)?.variant !== implicit.variant) {
-          failures.push(entry.name + " / " + rolled);
-          continue;
-        }
-        const { presets: [{ stats }] } = createPresets(item, {
-          ...options, searchStatRange: 10, defaultAllSelected: false, includeSourceModifiers: true,
-        });
-        const searchableIds = new Set(stats.filter(filter => !filter.disabled).flatMap(filter => filter.tradeId));
-        if (item.statsByType.some(stat => !stat.stat.trade.ids.implicit!.some(id => searchableIds.has(id)))) {
-          failures.push(entry.name + " / " + rolled + " is missing a selected implicit");
+        const plain = implicit.text.replace(/\((-?\d+(?:\.\d+)?)[–~-]-?\d+(?:\.\d+)?\)/g, "$1");
+        const advanced = implicit.text.replace(/\((-?\d+(?:\.\d+)?)[–~-](-?\d+(?:\.\d+)?)\)/g, "$1($1-$2)");
+        for (const [mode, rolled] of [["plain", plain], ["advanced", advanced]]) {
+          const item = parseClipboard(visceraClipboard(entry.name, entry.viscera!.slot, rolled, mode === "advanced")).unwrapOr(null);
+          const context = mode + " / " + entry.name + " / " + rolled;
+          if (item?.info.refName !== entry.refName || item.unknownModifiers.length || !item.statsByType.length ||
+            item.statsByType.some(stat => stat.type !== "implicit" || !stat.stat.trade.ids.implicit?.length) ||
+            getDetailsId(item)?.variant !== implicit.variant) {
+            failures.push(context + " / " + JSON.stringify(item?.unknownModifiers));
+            continue;
+          }
+          const { presets: [{ filters, stats }] } = createPresets(item, {
+            ...options, searchStatRange: 10, defaultAllSelected: false, includeSourceModifiers: true,
+          });
+          const query = createTradeRequest(filters, stats, item).query;
+          const searchableIds = new Set(query.stats.flatMap(group => group.filters)
+            .filter(filter => !filter.disabled).map(filter => filter.id));
+          if (item.statsByType.some(stat => !stat.stat.trade.ids.implicit!.some(id => searchableIds.has(id)))) {
+            failures.push(context + " is missing a selected implicit in the trade request");
+          }
         }
       }
     }
     expect(failures).toEqual([]);
-  });
+  }
 
   it("matches the market variant for a guaranteed Endurance Charge roll", () => {
     const text = "Gain an Endurance Charge when you Stun an Enemy with a Melee Hit";
     const item = parseClipboard(visceraClipboard("Greater Defaced Bust", "Head", text))._unsafeUnwrap();
     expect(getDetailsId(item, [{ text, variant: text }])?.variant).toBe(text);
     expect(item.statsByType[0].stat.trade.ids.implicit).toEqual(["implicit.stat_4067960074"]);
+  });
+
+  it.each([
+    ["Grants Summon Harbinger of Directions", "implicit", "implicit.effect_2959432267"],
+    ["Area contains a buried Pandemonium Sentinel", "fractured", "fractured.stat_70969043"],
+    ["Area contains a Mirror of Delirium", "fractured", "fractured.stat_2398157267"],
+    ["Your Maps contain a Mirror of Delirium", "fractured", "fractured.stat_2398157267"],
+    ["Delirium Reward Type: Abyss Items", "explicit", "explicit.delirium_reward_abyss"],
+    ["Delirium Reward Type: Labyrinth Items", "explicit", "explicit.delirium_reward_labyrinth"],
+  ] as const)("indexes %s as a searchable %s modifier", (text, type, id) => {
+    expect(STAT_BY_MATCH_STR(text, type)?.stat.trade.ids[type]).toContain(id);
   });
 
   it("resolves localized Viscera, including two heads with the same Russian name", async () => {

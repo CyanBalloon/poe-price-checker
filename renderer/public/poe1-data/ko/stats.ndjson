@@ -10143,10 +10143,10 @@
 {"better":1,"matchers":[{"string":"플레이어의 민첩 100당 6미터 내의 동료들의 치명타 피해 배율 #%"}],"ref":"Nearby Allies have +#% to Critical Strike Multiplier per 100 Dexterity you have","trade":{"ids":{"explicit":["explicit.stat_1438488526"]}}}
 {"better":1,"matchers":[{"string":"7.5미터 내의 동료들이 주는 피해 #% 증가"}],"ref":"Nearby allies gain #% increased Damage","trade":{"ids":{"explicit":["explicit.stat_3175679225"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 묻힌 거물 파수꾼 등장"}],"ref":"Area contains a buried Apex Sentinel","trade":{"ids":{"explicit":["explicit.stat_2788592463"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 묻힌 대혼란 파수꾼 등장"}],"ref":"Area contains a buried Pandemonium Sentinel","trade":{"ids":{"explicit":["explicit.stat_70969043"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 묻힌 대혼란 파수꾼 등장"}],"ref":"Area contains a buried Pandemonium Sentinel","trade":{"ids":{"explicit":["explicit.stat_70969043"],"fractured":["fractured.stat_70969043"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 묻힌 추적자 파수꾼 등장"}],"ref":"Area contains a buried Stalker Sentinel","trade":{"ids":{"explicit":["explicit.stat_2712450522"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 허상 등장"}],"ref":"Area contains a Mirage","trade":{"ids":{"enchant":["enchant.stat_2436559047"],"explicit":["explicit.stat_2436559047"]}}}
-{"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 환영의 거울 1개 등장"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"]}}}
+{"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 환영의 거울 1개 등장"}],"ref":"Area contains a Mirror of Delirium","trade":{"ids":{"enchant":["enchant.stat_2398157267"],"explicit":["explicit.stat_2398157267"],"fractured":["fractured.stat_2398157267"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 베이다트의 환기자 1마리 등장"}],"ref":"Area contains an Evocator of Beidat","trade":{"ids":{"explicit":["explicit.stat_260515856"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 고르의 환기자 1마리 등장"}],"ref":"Area contains an Evocator of Ghorr","trade":{"ids":{"explicit":["explicit.stat_1290924623"]}}}
 {"better":1,"fromAreaMods":"yes","matchers":[{"string":"지역에 크타쉬의 환기자 1마리 등장"}],"ref":"Area contains an Evocator of K'Tash","trade":{"ids":{"explicit":["explicit.stat_2896557935"]}}}
@@ -10326,7 +10326,7 @@
 {"better":1,"matchers":[{"string":"#레벨 ​상위 비전의 선구자 소환 부여"},{"string":"​상위 비전의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Greater Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_293985888"]}}}
 {"better":1,"matchers":[{"string":"#레벨 ​상위 시간의 선구자 소환 부여"},{"string":"​상위 시간의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Greater Harbinger of Time","trade":{"ids":{"explicit":["explicit.effect_1633788232"]}}}
 {"better":1,"matchers":[{"string":"#레벨 ​잔인성의 선구자 소환 부여"},{"string":"​잔인성의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Harbinger of Brutality","trade":{"ids":{"explicit":["explicit.effect_1659734482"]}}}
-{"better":1,"matchers":[{"string":"#레벨 ​지시의 선구자 소환 부여"},{"string":"​지시의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"]}}}
+{"better":1,"matchers":[{"string":"#레벨 ​지시의 선구자 소환 부여"},{"string":"​지시의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Harbinger of Directions","trade":{"ids":{"explicit":["explicit.effect_2959432267"],"implicit":["implicit.effect_2959432267"]}}}
 {"better":1,"matchers":[{"string":"#레벨 ​집중의 선구자 소환 부여"},{"string":"​집중의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Harbinger of Focus","trade":{"ids":{"explicit":["explicit.effect_4121000032"],"implicit":["implicit.effect_4121000032"]}}}
 {"better":1,"matchers":[{"string":"#레벨 ​폭풍의 선구자 소환 부여"},{"string":"​폭풍의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Harbinger of Storms","trade":{"ids":{"explicit":["explicit.effect_668260863"]}}}
 {"better":1,"matchers":[{"string":"#레벨 ​비전의 선구자 소환 부여"},{"string":"​비전의 선구자 소환 부여","value":1}],"ref":"Grants Level # Summon Harbinger of the Arcane","trade":{"ids":{"explicit":["explicit.effect_1954139129"]}}}
