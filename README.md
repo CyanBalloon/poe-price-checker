@@ -1,5 +1,7 @@
 # <img src="docs/public/images/poe-price-checker.png" width="64" height="32" alt=""> PoE Price Checker
 
+[![Windows app downloads across all GitHub releases](https://poe2pricechecker.com/app-downloads.svg)](https://github.com/CyanBalloon/poe-price-checker/releases "Installer and portable downloads, including repeat downloads and full app updates. Excludes updater metadata.")
+
 **A free, open-source item price checker for Path of Exile 1 (PoE1) and Path of Exile 2 (PoE2).** Hover over an item and press **Ctrl+D** to compare its rolls with trade listings for your league. The price checker opens in its own Windows desktop window.
 
 [**Download for Windows x64**](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.21/poe-price-checker-setup-1.1.21.exe) · [Portable edition](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.21/poe-price-checker-1.1.21.exe) · [Website](https://poe2pricechecker.com/) · [v1.1.21 release notes](https://github.com/CyanBalloon/poe-price-checker/releases/tag/v1.1.21)
