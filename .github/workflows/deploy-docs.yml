@@ -3,6 +3,8 @@ name: Deploy VitePress site to Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,29 +19,45 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.counter.outputs.deploy }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          persist-credentials: false
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: docs/package-lock.json
+      - name: Test release asset counting
+        run: node --test docs/tests/app-downloads.test.mjs
+      - name: Count Windows downloads and generate the README badge
+        id: counter
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node docs/scripts/download-badge.mjs
       - name: Setup Pages
+        if: steps.counter.outputs.deploy == 'true'
         uses: actions/configure-pages@v4
       - name: Install dependencies
+        if: steps.counter.outputs.deploy == 'true'
         run: npm ci --prefix docs
       - name: Build with VitePress
+        if: steps.counter.outputs.deploy == 'true'
+        env:
+          VITE_APP_DOWNLOADS: ${{ steps.counter.outputs.count }}
         run: npm run docs:build --prefix docs
       - name: Upload artifact
+        if: steps.counter.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs/.vitepress/dist
 
   deploy:
+    if: needs.build.outputs.deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

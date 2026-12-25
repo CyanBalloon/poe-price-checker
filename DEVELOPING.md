@@ -67,3 +67,11 @@ npm run docs:dev --prefix docs
 ```
 
 Use `npm run docs:build --prefix docs` to generate the static site for GitHub Pages.
+
+### App download counter
+
+The homepage and README badge share the filename rules in `docs/.vitepress/app-downloads.mjs`. They sum GitHub’s download counts for the Windows installer, portable edition and original executable across public releases. Repeat downloads and full executable updates count. Update manifests, block maps, helper programs and source archives are excluded.
+
+The homepage checks GitHub on load and every five minutes while visible. If a request fails, the last successful count stays visible. The Pages workflow also checks every 15 minutes and skips scheduled deployments when the badge is unchanged. The static count and [README badge](https://poe2pricechecker.com/app-downloads.svg) come from the same build. GitHub can cache the badge.
+
+Run `node --test docs/tests/app-downloads.test.mjs` to check the rules. Run `node docs/scripts/download-badge.mjs` to generate the SVG locally. To preview the static count, set `VITE_APP_DOWNLOADS` to the reported integer before building the site.

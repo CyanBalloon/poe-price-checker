@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { formatDownloads, getAppDownloads } from './app-downloads.mjs'
 import coast from '../../renderer/public/images/lioneyes-watch.webp'
 import { version } from '../../main/package.json'
 
@@ -30,6 +31,32 @@ const screens = [
 ]
 const selected = ref(0)
 const screen = computed(() => screens[selected.value])
+
+const snapshot = import.meta.env.VITE_APP_DOWNLOADS
+const appDownloads = ref<number | null>(snapshot ? Number(snapshot) : null)
+const refreshPeriod = 5 * 60 * 1000
+let timer: number
+let lastCheck = 0
+
+async function refreshDownloads() {
+  if (document.hidden || Date.now() - lastCheck < refreshPeriod) return
+  lastCheck = Date.now()
+  try {
+    appDownloads.value = await getAppDownloads()
+  } catch {
+    // Keep the published count if GitHub is unavailable or rate limited.
+  }
+}
+
+onMounted(() => {
+  refreshDownloads()
+  timer = window.setInterval(refreshDownloads, refreshPeriod)
+  document.addEventListener('visibilitychange', refreshDownloads)
+})
+onUnmounted(() => {
+  window.clearInterval(timer)
+  document.removeEventListener('visibilitychange', refreshDownloads)
+})
 </script>
 
 <template>
@@ -55,7 +82,17 @@ const screen = computed(() => screens[selected.value])
             <a class="install" :href="downloads + 'setup-' + version + '.exe'"><span aria-hidden="true">↓</span> Download for Windows</a>
             <a class="portable" :href="downloads + version + '.exe'">Portable edition <span aria-hidden="true">↗︎</span></a>
           </div>
-          <a class="release" :href="release">Windows x64 <span aria-hidden="true">/</span> v{{ version }} release notes</a>
+          <div class="download-meta">
+            <a v-if="appDownloads !== null" class="download-count" :href="repository + '/releases'"
+              title="Windows installer and portable downloads across all releases, including repeat downloads and full app updates">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v8M5 7l3 3 3-3M2 11v3h12v-3" />
+              </svg>
+              <strong>{{ formatDownloads(appDownloads) }}</strong> app downloads
+            </a>
+            <a class="release" :href="release">Windows x64 <span aria-hidden="true">/</span> v{{ version }} release notes</a>
+          </div>
         </div>
       </section>
 
@@ -137,7 +174,11 @@ h1 em,h2 em { color:#f0cf9a; font-style:italic; }
 .install:hover { background:#ffdda9; }
 .install span { font-size:20px; line-height:1; }
 .portable { font-size:14px; font-weight:550; }
-.release { display:inline-block; color:#c4b8a7; font-size:12px; margin-top:16px; }
+.download-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; margin-top:16px; }
+.download-count { display:inline-flex; align-items:center; gap:5px; font-size:13px; color:#e5dfd3; text-underline-offset:4px; }
+.download-count strong,.download-count svg { color:#efc98e; font-variant-numeric:tabular-nums; }
+.download-count:hover { text-decoration:underline; }
+.release { color:#c4b8a7; font-size:12px; }
 .release span { margin:0 6px; }
 .gallery { padding-block:clamp(34px,5vw,74px) clamp(50px,7vw,100px); }
 .gallery-heading { align-items:flex-end; padding-bottom:20px; }
