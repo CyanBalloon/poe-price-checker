@@ -2,9 +2,9 @@
 
 **A free, open-source item price checker for Path of Exile 1 (PoE1) and Path of Exile 2 (PoE2).** Hover over an item and press **Ctrl+D** to compare its rolls with trade listings for your league. The price checker opens in its own Windows desktop window.
 
-[**Download for Windows x64**](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.20/poe-price-checker-setup-1.1.20.exe) · [Portable edition](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.20/poe-price-checker-1.1.20.exe) · [Website](https://poe2pricechecker.com/) · [v1.1.20 release notes](https://github.com/CyanBalloon/poe-price-checker/releases/tag/v1.1.20)
+[**Download for Windows x64**](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.21/poe-price-checker-setup-1.1.21.exe) · [Portable edition](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.21/poe-price-checker-1.1.21.exe) · [Website](https://poe2pricechecker.com/) · [v1.1.21 release notes](https://github.com/CyanBalloon/poe-price-checker/releases/tag/v1.1.21)
 
-> **Playing PoE2 1.0?** The [Conquerors of Wraeclast update](#poe2-10-and-conquerors-of-wraeclast) is on `main`. To use it now, [run from source](#run-from-source). The Windows downloads above are the earlier v1.1.20 release.
+**New in v1.1.21** · Both Windows editions include [PoE2 1.0 and Conquerors of Wraeclast support](#poe2-10-and-conquerors-of-wraeclast).
 
 [![A Warlord-influenced Astral Plate in the PoE1 Price Check tab, with modifier filters and sample trade listings](docs/public/images/poe1-warlord-price.webp)](docs/public/images/poe1-warlord-price.webp)
 

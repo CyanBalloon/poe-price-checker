@@ -9,7 +9,7 @@ const downloads = repository + '/releases/download/v' + version + '/poe-price-ch
 const screens = [
   {
     label: 'PoE2 variants', image: 'poe2-variants', title: 'Which Winter’s Bite did you find?',
-    caption: 'The same unique can have different prices on a Glass Shank and a Runeforged Glass Shank. Check listings for the base you have. This preview uses the PoE2 1.0 source build.',
+    caption: 'The same unique can have different prices on a Glass Shank and a Runeforged Glass Shank. Check listings for the base you have.',
     alt: 'PoE2 Item Search showing separate prices for both versions of Winter’s Bite in Conquerors of Wraeclast.'
   },
   {
@@ -56,7 +56,6 @@ const screen = computed(() => screens[selected.value])
             <a class="portable" :href="downloads + version + '.exe'">Portable edition <span aria-hidden="true">↗︎</span></a>
           </div>
           <a class="release" :href="release">Windows x64 <span aria-hidden="true">/</span> v{{ version }} release notes</a>
-          <p class="preview">For PoE2 1.0, <a :href="repository + '#run-from-source'">run the update from source</a>. The Windows downloads are for v{{ version }}.</p>
         </div>
       </section>
 
@@ -129,9 +128,7 @@ nav a:hover,.release:hover,.portable:hover,figcaption a:hover { text-decoration:
 .hero-inner { padding-block:clamp(74px,8vw,122px) clamp(84px,9vw,140px); }
 .edition { display:inline-flex; align-items:center; gap:10px; margin-bottom:20px; color:#f1c28a; font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:.12em; }
 .edition span { width:25px; height:1px; background:currentColor; }
-.edition:hover,.preview a:hover { color:#ffdda9; }
-.preview { max-width:420px; margin-top:12px; color:#e5dfd3; font-size:14px; }
-.preview a { color:var(--amber); text-decoration:underline; text-underline-offset:3px; }
+.edition:hover { color:#ffdda9; }
 h1 { font-size:clamp(54px,6.5vw,98px); line-height:1.04; letter-spacing:-.045em; }
 h1 em,h2 em { color:#f0cf9a; font-style:italic; }
 .intro { max-width:435px; color:#e5dfd3; font-size:clamp(16px,1.6vw,19px); margin:22px 0 30px; }

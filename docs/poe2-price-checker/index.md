@@ -7,9 +7,7 @@ socialImageAlt: The two Winter’s Bite bases with separate prices in Conquerors
 
 # How to price check items in Path of Exile 2
 
-::: info Playing PoE2 1.0?
-The Conquerors of Wraeclast update is available [from source on GitHub](https://github.com/CyanBalloon/poe-price-checker#run-from-source). The [Windows downloads](/#download) are the earlier v1.1.20 release.
-:::
+[Download PoE Price Checker for Windows](/#download) or open **Settings → Application → Check for updates**. Both the installer and the portable edition support PoE2 1.0 starting with v1.1.21.
 
 Choose **PoE 2** and check the league in the toolbar. If you play in **Conquerors of Wraeclast**, make sure you see that name before comparing prices. The checker remembers your league separately for each game.
 
