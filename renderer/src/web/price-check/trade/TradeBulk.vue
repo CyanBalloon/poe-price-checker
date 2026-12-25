@@ -335,7 +335,7 @@ export default defineComponent({
       selectedCurr,
       currencies: computed(() => AppConfig().game === "poe1"
         ? [currencies[1], currencies[2], currencies[0]].filter(currency => currency.name !== props.item.info.refName)
-        : currencies),
+        : currencies.filter(currency => currency.name !== props.item.info.refName)),
       execSearch: () => {
         search(props.item, props.filters);
       },

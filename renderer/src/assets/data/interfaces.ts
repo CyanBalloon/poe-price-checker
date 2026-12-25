@@ -65,6 +65,7 @@ export interface BaseType {
   h?: number;
   tradeTag?: string;
   exchangeable?: boolean;
+  unlisted?: boolean;
   viscera?: { base: string; slot: string; implicits: VisceraImplicit[] };
   tradeDisc?: string;
   disc?: {
@@ -100,6 +101,7 @@ export interface BaseType {
     ev?: [min: number, max: number];
     es?: [min: number, max: number];
   };
+  augmentLimit?: number;
   augment?: Array<{
     categories: ItemCategory[];
     string: string;

@@ -8,6 +8,9 @@ export enum ItemCategory {
   Gloves = "Gloves",
   Boots = "Boots",
   Shield = "Shield",
+  TowerShield = "Tower Shield",
+  CrestShield = "Crest Shield",
+  Targe = "Targe",
   Amulet = "Amulet",
   Belt = "Belt",
   Ring = "Ring",
@@ -50,6 +53,7 @@ export enum ItemCategory {
   Tincture = "Tincture",
   Charm = "Charm",
   Crossbow = "Crossbow",
+  Trap = "Trap",
   SkillGem = "Skill Gem",
   SupportGem = "Support Gem",
   MetaGem = "Meta Gem",
@@ -95,6 +99,7 @@ export const WEAPON_TWO_HANDED_MELEE = new Set([
 export const MARTIAL_WEAPON = new Set([
   ItemCategory.Bow,
   ItemCategory.Crossbow,
+  ItemCategory.Trap,
   ...WEAPON_ONE_HANDED_MELEE,
   ...WEAPON_TWO_HANDED_MELEE,
 ]);
@@ -112,6 +117,9 @@ export const ARMOUR = new Set([
   ItemCategory.Gloves,
   ItemCategory.Helmet,
   ItemCategory.Shield,
+  ItemCategory.TowerShield,
+  ItemCategory.CrestShield,
+  ItemCategory.Targe,
   ItemCategory.Focus,
   ItemCategory.Buckler,
 ]);

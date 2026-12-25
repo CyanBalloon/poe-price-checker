@@ -1,15 +1,16 @@
 <template>
   <section class="unique-picker" aria-labelledby="unique-base-title">
     <header>
-      <small>{{ t("item.unidentified") }}</small>
+      <small v-if="item.uniqueBaseChoices">{{ item.baseType }}</small>
+      <small v-else>{{ t("item.unidentified") }}</small>
       <h1 id="unique-base-title">{{ item.info.name }}</h1>
       <p>{{ candidates.length ? t("item.choose_unique") : t("item.no_matching_uniques") }}</p>
     </header>
     <div class="unique-options">
-      <button v-for="candidate in candidates" :key="candidate.refName" type="button"
-        class="unique-option" @click="$emit('identify', { ...item, info: candidate })">
+      <button v-for="candidate in candidates" :key="candidate.refName + candidate.unique?.base" type="button"
+        class="unique-option" @click="$emit('identify', { ...item, info: candidate, uniqueBaseChoices: undefined })">
         <ui-item-img :icon="candidate.icon" :item-name="candidate.refName" :namespace="candidate.namespace" />
-        <span>{{ candidate.name }}<small v-if="candidate.tradeDisc === 'legacy'"> · Legacy</small></span>
+        <span>{{ item.uniqueBaseChoices ? candidate.unique?.base : candidate.name }}<small v-if="candidate.tradeDisc === 'legacy'"> · Legacy</small></span>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
       </button>
     </div>
@@ -26,7 +27,7 @@ import UiItemImg from "@/web/ui/UiItemImg.vue";
 const props = defineProps<{ item: ParsedItem }>();
 defineEmits<{ (event: "identify", item: ParsedItem): void }>();
 const { t } = useI18n();
-const candidates = computed(() => Array.from(
+const candidates = computed(() => props.item.uniqueBaseChoices ?? Array.from(
   itemCatalogue.value.uniquesByBase.get(props.item.info.refName)?.values() ?? [],
 ).sort((a, b) => a.name.localeCompare(b.name)));
 </script>

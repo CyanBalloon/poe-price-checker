@@ -1928,3 +1928,4 @@
 {"ref": "Zarokh, the Temporal drops Temporalis", "better": 1, "matchers": [{"string": "영원한 자 자로크가 템포랄리스를 떨어뜨림"}], "trade": {"ids": {"sanctum": ["sanctum.stat_2469854926"]}}, "id": "map_sanctum_boss_drop_unique_2"}
 {"ref": "Zarokh, the Temporal drops an additional Barya", "better": 1, "matchers": [{"string": "영원한 자 자로크가 바리야 #개를 추가로 떨어뜨림"}, {"string": "영원한 자 자로크가 바리야 1개를 추가로 떨어뜨림", "value": 1}], "trade": {"ids": {"sanctum": ["sanctum.stat_3878191575"]}}, "id": "map_lycia2_drop_additional_sanctum_key"}
 {"ref": "Zarokh, the Temporal takes #% more Damage", "better": 1, "matchers": [{"string": "영원한 자 자로크가 받는 피해 #% 증폭"}, {"string": "영원한 자 자로크가 받는 피해 #% 감폭", "negate": true}], "trade": {"ids": {"sanctum": ["sanctum.stat_2226900052"]}}, "id": "map_lycia2_damage_taken_+%_final"}
+{"ref": "Grants Skill: Shrapnel Trap", "better": 1, "matchers": [{"string": "스킬 부여: 파편 덫"}], "trade": {"ids": {}}}

@@ -8,12 +8,17 @@ const release = repository + '/releases/tag/v' + version
 const downloads = repository + '/releases/download/v' + version + '/poe-price-checker-'
 const screens = [
   {
+    label: 'PoE2 variants', image: 'poe2-variants', title: 'Which Winter’s Bite did you find?',
+    caption: 'The same unique can have different prices on a Glass Shank and a Runeforged Glass Shank. Check listings for the base you have. This preview uses the PoE2 1.0 source build.',
+    alt: 'PoE2 Item Search showing separate prices for both versions of Winter’s Bite in Conquerors of Wraeclast.'
+  },
+  {
     label: 'PoE1 price check', image: 'poe1-warlord-price', title: 'Price check a Warlord Astral Plate',
     caption: 'The Warlord effect appears on the item preview. Modifier filters and trade results sit side by side. The screenshot uses sample prices.',
     alt: 'The PoE1 Price Check tab showing the Warlord effect around Doom Carapace, an Astral Plate, with modifier filters and sample trade listings.'
   },
   {
-    label: 'Item search', image: 'poe1-search', title: 'Keep a few items in view',
+    label: 'PoE1 search', image: 'poe1-search', title: 'Keep a few items in view',
     caption: 'Find a unique or currency by name and keep it in your list while you look up the next item.',
     alt: 'The Item Search tab in Path of Exile 1 with selected items, original item artwork and league prices.'
   },
@@ -43,7 +48,7 @@ const screen = computed(() => screens[selected.value])
       <section class="hero" aria-labelledby="headline">
         <img class="coast" :src="coast" alt="" fetchpriority="high" />
         <div class="wrap hero-inner">
-          <p class="edition"><span aria-hidden="true"></span>PoE1 support since v1.1</p>
+          <a class="edition" href="/poe2-price-checker/"><span aria-hidden="true"></span>PoE2 1.0 · Conquerors of Wraeclast <b aria-hidden="true">→</b></a>
           <h1 id="headline">Price check<br><em>Path of Exile</em> 1 &amp; 2.</h1>
           <p class="intro">Press <kbd>Ctrl</kbd> + <kbd>D</kbd> to check an item’s price against trade listings in your league. Free and open source for Windows.</p>
           <div id="download" class="download">
@@ -51,6 +56,7 @@ const screen = computed(() => screens[selected.value])
             <a class="portable" :href="downloads + version + '.exe'">Portable edition <span aria-hidden="true">↗︎</span></a>
           </div>
           <a class="release" :href="release">Windows x64 <span aria-hidden="true">/</span> v{{ version }} release notes</a>
+          <p class="preview">For PoE2 1.0, <a :href="repository + '#run-from-source'">run the update from source</a>. The Windows downloads are for v{{ version }}.</p>
         </div>
       </section>
 
@@ -79,7 +85,7 @@ const screen = computed(() => screens[selected.value])
             <h2 id="start-title">Your first<br><em>price check.</em></h2>
             <nav class="game-guides" aria-label="Price check guides">
               <a href="/poe1-price-checker/">PoE1 guide · Chaos, divines and item modifiers <span aria-hidden="true">→</span></a>
-              <a href="/poe2-price-checker/">PoE2 guide · Gear, uniques and currency <span aria-hidden="true">→</span></a>
+              <a href="/poe2-price-checker/">PoE2 1.0 guide · Runeforged gear and league prices <span aria-hidden="true">→</span></a>
             </nav>
           </div>
           <ol>
@@ -121,8 +127,11 @@ nav a:hover,.release:hover,.portable:hover,figcaption a:hover { text-decoration:
 .coast { position:absolute; z-index:-2; inset:0 0 0 auto; width:88%; height:100%; object-fit:cover; object-position:center 49%; }
 .hero::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#161511 0%,rgba(22,21,17,.97) 18%,rgba(22,21,17,.82) 37%,rgba(22,21,17,.18) 67%,transparent),linear-gradient(0deg,#161511 0%,rgba(22,21,17,.2) 25%,transparent 60%); }
 .hero-inner { padding-block:clamp(74px,8vw,122px) clamp(84px,9vw,140px); }
-.edition { display:flex; align-items:center; gap:10px; margin-bottom:20px; color:#f1c28a; font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:.12em; }
+.edition { display:inline-flex; align-items:center; gap:10px; margin-bottom:20px; color:#f1c28a; font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:.12em; }
 .edition span { width:25px; height:1px; background:currentColor; }
+.edition:hover,.preview a:hover { color:#ffdda9; }
+.preview { max-width:420px; margin-top:12px; color:#e5dfd3; font-size:14px; }
+.preview a { color:var(--amber); text-decoration:underline; text-underline-offset:3px; }
 h1 { font-size:clamp(54px,6.5vw,98px); line-height:1.04; letter-spacing:-.045em; }
 h1 em,h2 em { color:#f0cf9a; font-style:italic; }
 .intro { max-width:435px; color:#e5dfd3; font-size:clamp(16px,1.6vw,19px); margin:22px 0 30px; }
@@ -178,7 +187,7 @@ kbd { padding:1px 5px; border-radius:4px; background:#3e3930; font:600 .81em var
   .hero-inner { padding-block:78px 54px; }
   .edition { font-size:10px; }
   h1 { font-size:clamp(42px,10.5vw,54px); }
-  .switcher { gap:2px; }
+  .switcher { display:grid; grid-template-columns:repeat(2,1fr); width:100%; gap:2px; }
   .switcher button { padding:8px; font-size:13px; }
   figcaption { flex-direction:column; gap:6px; }
   .foot nav { flex-wrap:wrap; }

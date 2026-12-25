@@ -238,10 +238,7 @@ export function createFilters(
       let disabled = opts.exact;
       if (item.category === ItemCategory.ClusterJewel) {
         disabled = true;
-      } else if (
-        item.category === ItemCategory.SanctumRelic ||
-        item.category === ItemCategory.Charm
-      ) {
+      } else if (item.category === ItemCategory.SanctumRelic) {
         disabled = false;
       }
       filters.searchRelaxed = {
@@ -259,7 +256,7 @@ export function createFilters(
   }
 
   if (item.quality) {
-    if (item.quality >= 20 && item.category === ItemCategory.Flask) {
+    if (item.quality >= 20 && (item.category === ItemCategory.Flask || item.category === ItemCategory.Charm)) {
       // show if 20 but only enable if greater than 20
       filters.quality = {
         value: item.quality,

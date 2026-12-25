@@ -113,6 +113,11 @@
     "deadly": "致死"
   },
   "item_category": {
+    "weapon_trap": "トラップ",
+    "armour_towershield": "タワーシールド",
+    "armour_targe": "タージ",
+    "armour_crestshield": "クレストシールド",
+    "flask_charm": "チャーム",
     "prop": "カテゴリー: {0}",
     "map": "マップ",
     "jewel_abyss": "アビスジュエル",

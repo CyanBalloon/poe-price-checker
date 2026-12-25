@@ -22,6 +22,14 @@ export interface StatRoll {
   option?: number;
 }
 
+// Allocation and skill-level options share a reference but identify different
+// passives or skills. Only sum duplicate rolls of the same option.
+function sameStat(a: ParsedStat, b: ParsedStat) {
+  return a.stat.ref === b.stat.ref &&
+    ((!a.stat.trade.option && a.stat.ref !== "Allocates #") ||
+      a.translation.string === b.translation.string);
+}
+
 export function sumStatsByModType(
   mods: readonly ParsedModifier[],
 ): StatCalculated[] {
@@ -32,14 +40,8 @@ export function sumStatsByModType(
       if (
         out.some(
           (merged) =>
-            merged.stat.ref === statA.stat.ref &&
             merged.type === modA.info.type &&
-            // Multiple allocations should not be merged
-            (statA.stat.ref !== "Allocates #" ||
-              merged.sources.some(
-                (src) =>
-                  src.stat.translation.string === statA.translation.string,
-              )),
+            merged.sources.some((src) => sameStat(statA, src.stat)),
         )
       ) {
         continue;
@@ -48,12 +50,7 @@ export function sumStatsByModType(
       const sources = mods.reduce(
         (filtered, modB) => {
           if (modB.info.type === modA.info.type) {
-            const targetStat = modB.stats.find(
-              (statB) =>
-                statB.stat.ref === statA.stat.ref &&
-                (statA.stat.ref !== "Allocates #" ||
-                  statB.translation.string === statA.translation.string),
-            );
+            const targetStat = modB.stats.find((statB) => sameStat(statA, statB));
             if (targetStat) {
               const roll = (applyIncr(modB.info, targetStat) ?? targetStat)
                 .roll;

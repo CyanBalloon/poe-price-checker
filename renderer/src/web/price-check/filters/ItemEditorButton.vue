@@ -16,7 +16,7 @@
       <div class="text-left text-gray-600 whitespace-nowrap">
         {{ name }}
       </div>
-      <div class="text-left whitespace-nowrap">
+      <div class="text-left whitespace-normal">
         {{ displayString }}
       </div>
     </div>

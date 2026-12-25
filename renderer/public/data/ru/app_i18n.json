@@ -133,6 +133,11 @@
     "deadly": "Смертельный"
   },
   "item_category": {
+    "weapon_trap": "Ловушка",
+    "armour_towershield": "Башенный щит",
+    "armour_targe": "Круглый щит",
+    "armour_crestshield": "Гербовый щит",
+    "flask_charm": "Оберег",
     "prop": "Категория: {0}",
     "jewel_abyss": "Самоцвет Бездны",
     "accessory_amulet": "Амулет",

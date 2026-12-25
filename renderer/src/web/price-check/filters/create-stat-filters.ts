@@ -4,7 +4,7 @@ import {
   ItemCategory,
   itemIsModifiable,
 } from "@/parser";
-import { WEAPON, ARMOUR } from "@/parser/meta";
+import { ACCESSORY, WEAPON, ARMOUR } from "@/parser/meta";
 import { isTimelessSeedId } from "@/parser/timeless-jewel";
 import {
   ModifierType,
@@ -504,6 +504,16 @@ interface TradeIdsResult {
   useVariant?: boolean;
 }
 
+// GGG qualifies Forgemarks by equipment slot, but copied modifiers omit
+// "(Weapons)", "(Armour)" and similar trade-site suffixes.
+function forgemarkOptions(category: ItemCategory | undefined): number[] {
+  if (category && WEAPON.has(category)) return [1, 2, 3, 17];
+  if (category && ARMOUR.has(category)) return [4, 5, 6, 18];
+  if (category && ACCESSORY.has(category)) return [7, 8, 9, 19];
+  if (category === ItemCategory.Jewel) return [10];
+  return [];
+}
+
 function getTradeIds(
   stat: StatCalculated,
   type: ModifierType,
@@ -514,6 +524,11 @@ function getTradeIds(
   ] ?? (type === ModifierType.Fractured ? stat.stat.trade.ids.explicit : undefined) ?? [];
 
   if (ids.length > 1) {
+    if (ids.every(id => id.includes(".forgemarked|"))) {
+      const options = forgemarkOptions(item.category);
+      const specific = ids.filter(id => options.includes(Number(id.split("|")[1])));
+      if (specific.length) return { ids: specific };
+    }
     // Find which ID is the variant and which is the base
     const variantEntry = ids.find(id => VARIANT_STAT_IDS.has(id));
     const baseEntry = ids.find(id => !VARIANT_STAT_IDS.has(id));
@@ -662,7 +677,8 @@ export function calculatedStatToFilter(
     return filter;
   }
 
-  if (roll && (!filter.option || roll.option !== roll.value)) {
+  // A selected skill can have an option ID equal to its actual level bonus.
+  if (roll && (!filter.option || roll.option !== roll.value || sources[0].stat.translation.string.includes("#"))) {
     // Determine goodness first
     let goodness: number | undefined;
     if (calc.stat.better !== StatBetter.NotComparable) {
@@ -1002,7 +1018,7 @@ function hideAllAugments(filters: StatFilter[]) {
       filter.tag === FilterTag.Augment ||
       filter.tag === FilterTag.AddedAugment
     ) {
-      if (filter.roll) {
+      if (filter.roll || filter.tag === FilterTag.AddedAugment) {
         continue;
       }
 

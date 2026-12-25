@@ -1,4 +1,4 @@
-import type { BaseType } from "./interfaces";
+import type { BaseType, GameVersion } from "./interfaces";
 
 export type CatalogueItem = Pick<BaseType, "namespace" | "name"> & { icon?: string };
 export interface UniqueBaseEntry {
@@ -85,9 +85,23 @@ function normalize(name: string) {
   return name.trim().toLowerCase().replace(/['’‘]/g, "").replace(/\s+/g, " ");
 }
 
-export function indexCatalogue(items: Iterable<BaseType>) {
+export function comparisonKey(item: BaseType, game: GameVersion) {
+  const key = item.namespace + ":" + item.refName;
+  return game === "poe2" && item.unique ? key + ":" + item.unique.base + ":" + (item.tradeDisc ?? "") : key;
+}
+
+export function indexCatalogue(items: Iterable<BaseType>, uniquesByBase?: ReturnType<typeof buildCatalogue>["uniquesByBase"]) {
+  const variants = new Map<string, Array<{ item: BaseType; qualifier: string }>>();
+  for (const [base, choices] of uniquesByBase ?? []) {
+    for (const [name, item] of choices) {
+      const group = variants.get(name) ?? [];
+      group.push({ item, qualifier: normalize(base + " " + (item.tradeDisc ?? "")) });
+      variants.set(name, group);
+    }
+  }
   return Array.from(items, item => ({
     item, name: normalize(item.name), refName: normalize(item.refName),
+    variants: item.unique && variants.get(item.refName),
   }));
 }
 
@@ -96,10 +110,23 @@ export function searchCatalogue(index: ReturnType<typeof indexCatalogue>, input:
   if (query.length < 3) return [];
   const words = query.split(" ");
   const matches: Array<{ rank: number; item: BaseType }> = [];
-  for (const { item, name, refName } of index) {
-    if (!words.every(word => name.includes(word)) && !words.every(word => refName.includes(word))) continue;
+  for (const { item, name, refName, variants } of index) {
+    const byName = words.every(word => name.includes(word)) || words.every(word => refName.includes(word));
     const rank = name === query || refName === query ? 0 : name.startsWith(query) || refName.startsWith(query) ? 1 : 2;
-    matches.push({ rank, item });
+    // Show one row per name while typing. An exact name or a base/legacy
+    // qualifier lets the user compare independently priced PoE2 variants.
+    if (variants && (rank === 0 || !byName)) {
+      const hasNameWord = words.some(word => name.includes(word) || refName.includes(word));
+      for (const variant of variants) {
+        // A search for "rune" alone should not match every Runeforged base.
+        if (!hasNameWord && variant.qualifier !== query) continue;
+        if (rank === 0 || words.every(word => name.includes(word) || refName.includes(word) || variant.qualifier.includes(word))) {
+          matches.push({ rank, item: variant.item });
+        }
+      }
+    } else if (byName) {
+      matches.push({ rank, item });
+    }
   }
   return matches.sort((a, b) => a.rank - b.rank || a.item.name.localeCompare(b.item.name))
     .slice(0, 50).map(match => match.item);

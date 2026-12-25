@@ -128,6 +128,11 @@
     "deadly": "Deadly"
   },
   "item_category": {
+    "weapon_trap": "Trap",
+    "armour_towershield": "Tower Shield",
+    "armour_targe": "Targe",
+    "armour_crestshield": "Crest Shield",
+    "flask_charm": "Charm",
     "prop": "Category: {0}",
     "map": "Map",
     "jewel_abyss": "Abyss Jewel",

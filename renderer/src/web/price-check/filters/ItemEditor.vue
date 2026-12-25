@@ -172,6 +172,8 @@ export default defineComponent({
   @apply border border-gray-900;
   border-width: 0.25rem;
   max-width: min(100%, 24rem);
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 .stash {

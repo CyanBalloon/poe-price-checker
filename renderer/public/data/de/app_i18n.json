@@ -128,6 +128,11 @@
     "ascendancy_points": "Punkte: {0}"
   },
   "item_category": {
+    "weapon_trap": "Falle",
+    "armour_towershield": "Turmschild",
+    "armour_targe": "Rundschild",
+    "armour_crestshield": "Wappenschild",
+    "flask_charm": "Phiole",
     "prop": "Kategorie: {0}",
     "map": "Karte",
     "jewel_abyss": "Abgrund-Juwel",

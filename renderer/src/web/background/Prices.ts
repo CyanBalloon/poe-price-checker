@@ -231,7 +231,8 @@ export const usePoeninja = createGlobalState(() => {
       }
       return "league";
     } else {
-      return league.toLowerCase().replace(/\s+/g, '');
+      // GGG uses an HC prefix, poe.ninja uses a suffix on challenge leagues.
+      return league.replace(/^HC (.+)$/, "$1hc").toLowerCase().replace(/\s+/g, "");
     }
   }
 

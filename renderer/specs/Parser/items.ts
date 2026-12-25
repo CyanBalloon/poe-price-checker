@@ -575,7 +575,7 @@ Grants Skill: Raise Shield
 --------
 Note: ~b/o 1 aug
 `);
-NormalShield.category = ItemCategory.Shield;
+NormalShield.category = ItemCategory.Targe;
 NormalShield.rarity = ItemRarity.Normal;
 NormalShield.itemLevel = 82;
 NormalShield.armourAR = 71;

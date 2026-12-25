@@ -161,6 +161,20 @@ export interface StatFilter {
   editorAdded?: BaseType;
 }
 
+export enum ItemIsElementalModifier {
+  Any = 0,
+  Fire = 1,
+  Cold = 2,
+  Lightning = 3,
+}
+
+export const ELEMENTAL_AFFIX_IDS = {
+  [ItemIsElementalModifier.Any]: "item.has_elemental_affix",
+  [ItemIsElementalModifier.Fire]: "item.has_elemental_fire_affix",
+  [ItemIsElementalModifier.Cold]: "item.has_elemental_cold_affix",
+  [ItemIsElementalModifier.Lightning]: "item.has_elemental_lightning_affix",
+} as const;
+
 export const _INTERNAL_TRADE_IDS = [
   "item.base_percentile",
   "item.armour",
@@ -175,10 +189,7 @@ export const _INTERNAL_TRADE_IDS = [
   "item.aps",
   "item.has_empty_modifier",
   "item.spirit",
-  "item.has_elemental_affix",
-  "item.has_elemental_fire_affix",
-  "item.has_elemental_cold_affix",
-  "item.has_elemental_lightning_affix",
+  ...Object.values(ELEMENTAL_AFFIX_IDS),
   "item.reload_time",
   "item.rarity_magic",
   "item.map_revives",
@@ -197,12 +208,6 @@ export enum ItemHasEmptyModifier {
   Any = 0,
   Prefix = 1,
   Suffix = 2,
-}
-export enum ItemIsElementalModifier {
-  Any = 0,
-  Fire = 1,
-  Cold = 2,
-  Lightning = 3,
 }
 
 export enum FilterTag {

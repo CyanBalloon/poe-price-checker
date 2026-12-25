@@ -71,7 +71,7 @@ function createTradeData(game: GameVersion) {
 
     for (const { id: modType, entries } of rawStatsData.result) {
       for (const { id: statId, text } of entries) {
-        const matcher = game === "poe1" ? text.replace(/\+#/g, "#") : text;
+        const matcher = text.replace(/\+#/g, "#").replaceAll("\u200b", "");
         let modMap = outStatData.get(matcher);
 
         if (!modMap) {

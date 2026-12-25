@@ -265,6 +265,18 @@ html {
   flex: none;
 }
 
+/* PoE2 mixes trade icons and full-resolution game art for the same base.
+   Keep the aspect ratio and leave PoE1's native socket coordinates intact. */
+.trade-app[data-game="poe2"] .item-search-art img.item-art {
+  max-width: 3rem !important;
+  max-height: 4.5rem !important;
+}
+
+.trade-app[data-game="poe2"] .checked-art img.item-art {
+  max-width: min(100%, 6rem) !important;
+  max-height: 9rem !important;
+}
+
 .trade-app .ui-alert {
   padding: 0.65rem 0.85rem;
   border: 1px solid #6b423b;

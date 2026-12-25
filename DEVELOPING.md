@@ -30,6 +30,20 @@ After a fix, run `.\build_dist.bat` from the checkout you want to use. It builds
 
 Run `npm run check:toolbar --prefix main -- "dist/win-unpacked/PoE Price Checker.exe" dist/toolbar-previews` before publishing a toolbar change. The check renders the packaged app offscreen with a temporary profile, checks the logo and title at five window widths in both games, and saves screenshots for visual review. Use `withOffscreenApp` from `main/build/offscreen-app.mjs` for other packaged UI checks so they leave desktop focus, hotkeys, and the running app alone.
 
+## Refresh PoE2 trade data
+
+See the [PoE2 1.0 coverage notes](POE2-1.0.md) for the source snapshot and known exceptions. From the repository root, use Python 3.10 or newer with network access and the renderer dependencies installed.
+
+```powershell
+python scripts/update-exchange-items.py --game poe2
+python scripts/update-poe2-items.py
+python scripts/update-poe2-stats.py
+npm run make-index-files
+npm run test --prefix renderer -- --run
+```
+
+Refresh exchange names first so the item generator can resolve exchange-only entries. To reuse item downloads during development, pass `--cache <directory>` to the item generator. Start with an empty directory for a new patch. The stats generator combines curated aliases in `dataParser/output` with live trade translations. For a new passive tree, update the pinned tree revision in `scripts/update-poe2-stats.py` and review the recipe count before packaging.
+
 ## Local PoE1 item effects
 
 The Windows app detects the standalone game archive or a Steam library. For a custom installation, choose the game folder under **Settings → Appearance → PoE 1 item animations**. The switch defaults to on. Turning it off immediately uses static item art and preserves the cache. The worker opens the game files read-only and translates effects in memory using the tools listed in `main/build/effect-tools/NOTICE.txt`.

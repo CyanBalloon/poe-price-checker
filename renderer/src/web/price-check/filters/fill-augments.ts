@@ -77,13 +77,13 @@ function createNewStatFilter(
 ): StatFilter[] | undefined {
   if (!item.category) return;
   const newItem = JSON.parse(JSON.stringify(item)) as ParsedItem;
-  const augmentData = AUGMENT_DATA_BY_AUGMENT[newAugment].find((rune) =>
+  const augmentData = AUGMENT_DATA_BY_AUGMENT[newAugment]?.find((rune) =>
     rune.categories.includes(item.category!),
   );
   if (!augmentData) return;
   const runeItem = ITEM_BY_REF("ITEM", augmentData.refName)![0];
 
-  const emptyAugmentCount = item.augmentSockets!.empty;
+  const emptyAugmentCount = Math.min(item.augmentSockets!.empty, runeItem.augmentLimit ?? Infinity);
   const statString = replaceHashWithValues(
     `${augmentData.baseStat}${ADDED_AUGMENT_LINE}`,
     augmentData.values.map((v) => v * emptyAugmentCount),

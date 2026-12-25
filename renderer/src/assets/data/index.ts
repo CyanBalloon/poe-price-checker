@@ -28,7 +28,10 @@ export let AUGMENT_DATA_BY_AUGMENT: AugmentDataByAugment;
 export let AUGMENT_DATA_BY_TRADE_ID: AugmentDataByTradeId;
 
 export let AUGMENT_LIST: BaseType[];
-export const HIGH_VALUE_AUGMENTS_HARDCODED = new Set<string>([]);
+export const HIGH_VALUE_AUGMENTS_HARDCODED = new Set([
+  "Ancient Rune of Blades", "Ancient Rune of Extraction", "Ancient Rune of Mechanism",
+  "Rune of Liberation", "Bat Idol",
+]);
 
 export let ITEM_BY_TRANSLATED: (
   ns: BaseType["namespace"],

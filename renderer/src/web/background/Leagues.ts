@@ -5,9 +5,7 @@ import { Host } from "./IPC";
 import type { GameVersion } from "@ipc/types";
 import { getTradeEndpointPath } from "@/web/price-check/trade/common";
 
-// pc-ggg, pc-garena
-// const PERMANENT_SC = ['Standard', '標準模式']
-// const PERMANENT_HC = ["Hardcore", "專家模式"];
+const permanentLeagues = new Set(["Standard", "Hardcore", "Early Access", "HC Early Access", "標準模式", "專家模式"]);
 
 interface TradeLeague {
   id: string;
@@ -85,7 +83,11 @@ export const useLeagues = createGlobalState(() => {
 
       const chosen = config.leagueId;
       if (!tradeLeagues.value.some((league) => league.id === chosen) && !isPrivateLeague(chosen ?? "")) {
-        const defaultLeague = game === "poe2" ? pcLeagues[2] : pcLeagues[0];
+        // Since 1.0 the challenge leagues precede Standard and Hardcore.
+        // Match the challenge by ID, independently of order and translated text.
+        const defaultLeague = game === "poe2"
+          ? pcLeagues.find(({ id }) => !permanentLeagues.has(id) && !/^(HC|專家模式) /.test(id))
+          : pcLeagues[0];
         selectedId.value = (defaultLeague ?? pcLeagues[0]).id;
       }
     } catch (e) {

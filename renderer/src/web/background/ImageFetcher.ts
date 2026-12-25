@@ -27,7 +27,9 @@ try {
 
 interface FetchRequest {
   key: string;
+  requestKey: string;
   game: GameVersion;
+  league: string;
   itemName: string;
   namespace: string;
   influences: readonly ItemInfluence[];
@@ -44,24 +46,28 @@ function saveCache() {
 }
 
 export async function getDynamicIcon(itemName: string, namespace: string, influences: readonly ItemInfluence[] = []): Promise<string | null> {
-  const { game } = AppConfig();
+  const { game, leagueId, realm } = AppConfig();
   const flags = game === "poe1" ? influences : [];
   const key = itemIconKey(game, namespace, itemName, flags);
   const cached = cache[key] ?? (!flags.length ? legacyItemIcon(cache[itemName], game) : undefined);
   if (cached) return cached === "404" ? null : cached;
-  if ((retryAfter.get(key) ?? 0) > Date.now()) return null;
+  // League-exclusive items may have no listings at all in Standard.
+  // Share successful icons, but keep failed lookups local to their league.
+  const league = game === "poe2" && realm === "pc-ggg" && leagueId ? leagueId : "Standard";
+  const requestKey = key + ":" + league;
+  if ((retryAfter.get(requestKey) ?? 0) > Date.now()) return null;
 
-  const previous = pending.get(key);
+  const previous = pending.get(requestKey);
   if (previous) return previous;
   const result = new Promise<string | null>(resolve => {
-    queue.push({ key, game, itemName, namespace, influences: flags, resolve });
+    queue.push({ key, requestKey, game, league, itemName, namespace, influences: flags, resolve });
     processQueue();
   });
-  pending.set(key, result);
+  pending.set(requestKey, result);
   try {
     return await result;
   } finally {
-    pending.delete(key);
+    pending.delete(requestKey);
   }
 }
 
@@ -82,11 +88,11 @@ async function processQueue() {
       const url = await fetchIconFromTradeApi(req);
       if (url) {
         cache[req.key] = url;
-        retryAfter.delete(req.key);
+        retryAfter.delete(req.requestKey);
         saveCache();
         req.resolve(url);
       } else {
-        if (req.influences.length) retryAfter.set(req.key, Date.now() + 60_000);
+        if (req.game === "poe2" || req.influences.length) retryAfter.set(req.requestKey, Date.now() + 60_000);
         else cache[req.key] = "404";
         req.resolve(null);
       }
@@ -127,7 +133,7 @@ export function iconSearchQuery(itemName: string, namespace: string, influences:
   } };
 }
 
-async function fetchIconFromTradeApi({ game, itemName, namespace, influences }: FetchRequest): Promise<string | null> {
+async function fetchIconFromTradeApi({ game, league, itemName, namespace, influences }: FetchRequest): Promise<string | null> {
   const tradeApi = "www.pathofexile.com/api/" + getTradeEndpointPath(game);
   const query = iconSearchQuery(itemName, namespace, influences);
 
@@ -136,7 +142,7 @@ async function fetchIconFromTradeApi({ game, itemName, namespace, influences }: 
     sort: { price: "asc" }
   };
 
-  const searchRes = await Host.proxy(`${tradeApi}/search/${game === "poe1" ? "" : "poe2/"}Standard`, {
+  const searchRes = await Host.proxy(`${tradeApi}/search/${game === "poe1" ? "" : "poe2/"}${encodeURIComponent(league)}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

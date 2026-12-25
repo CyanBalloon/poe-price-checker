@@ -3,7 +3,7 @@ import {
   ARMOUR,
   ItemCategory,
   ItemEditorType,
-  MARTIAL_WEAPON,
+  WEAPON,
 } from "@/parser/meta";
 
 function decimalPlaces(value: number, dp: number | boolean): number {
@@ -52,7 +52,7 @@ export function getItemEditorType(item: ParsedItem): ItemEditorType {
   ) {
     return ItemEditorType.Catalyst;
   } else if (
-    (MARTIAL_WEAPON.has(item.category) || ARMOUR.has(item.category)) &&
+    (WEAPON.has(item.category) || ARMOUR.has(item.category)) &&
     item.rarity &&
     item.rarity !== ItemRarity.Unique
   ) {

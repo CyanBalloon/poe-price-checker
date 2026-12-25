@@ -36,7 +36,7 @@
               <span class="item-search-copy">
                 <strong :class="{ 'item-search-unique': item.unique }">{{ item.name }}</strong>
                 <small v-if="item.viscera">Viscera · {{ item.viscera.slot }}</small>
-                <small v-else-if="item.unique">{{ item.unique.base }}</small>
+                <small v-else-if="item.unique">{{ item.unique.base }}{{ item.tradeDisc === "legacy" ? " · Legacy" : "" }}</small>
               </span>
               <span class="item-search-match-action" aria-hidden="true">
                 <i class="fa-solid" :class="selectedKeys.has(itemKey(item)) ? 'fa-check' : 'fa-plus'"></i>
@@ -61,7 +61,7 @@
         <p v-if="!starred.length" class="item-search-status" role="status">Add items from your search to compare prices.</p>
         <div v-else class="item-search-list">
           <div v-for="item in starred" :key="itemKey(item.info)" ref="selectedRows"
-            :data-name="item.info.refName" :data-namespace="item.info.namespace" class="item-search-row" tabindex="-1">
+            :data-item-key="itemKey(item.info)" class="item-search-row" tabindex="-1">
             <div class="item-search-art">
               <ui-item-img :icon="item.info.icon || '%NOT_FOUND%'" :item-name="item.info.refName"
                 :namespace="item.info.namespace" :influences="item.rawItem?.influences" :parsed-item="item.rawItem" />
@@ -78,9 +78,9 @@
                 <small v-if="item.implicit" class="viscera-implicit"><span>Implicit · </span>{{ item.implicit.text }}</small>
               </template>
               <small v-else-if="item.rawItem?.isUnidentified && item.info.unique">{{ t("item.unidentified") }} · {{ ITEM_BY_REF("ITEM", item.info.unique.base)?.[0]?.name || item.info.unique.base }}</small>
-              <small v-else>{{ item.variant || itemKind(item.info) }}</small>
-              <button v-if="isUnique(item) && (item.rawItem || item.info.unique)" class="item-search-listings" type="button" @click="triggerPriceCheck(item)">
-                {{ item.rawItem && !item.rawItem.isUnidentified ? 'Check rolls' : 'Check listings' }}
+              <small v-else>{{ item.variant || item.info.unique?.base || itemKind(item.info) }}{{ item.info.tradeDisc === "legacy" ? " · Legacy" : "" }}</small>
+              <button v-if="canCheckListings(item)" class="item-search-listings" type="button" @click="triggerPriceCheck(item)">
+                {{ item.rawItem && isUnique(item) && !item.rawItem.isUnidentified ? 'Check rolls' : 'Check listings' }}
               </button>
             </div>
             <div class="item-search-price">
@@ -137,7 +137,7 @@ import {
   GEM_NS_NAMES,
 } from "@/assets/data";
 import { CurrencyValue } from "@/web/background/Prices";
-import { catalogueItem, indexCatalogue, searchCatalogue } from "@/assets/data/item-catalogue";
+import { catalogueItem, comparisonKey, indexCatalogue, searchCatalogue } from "@/assets/data/item-catalogue";
 import { exchangeItem } from "./exchange-item";
 import type { WidgetSpec } from "../overlay/interfaces";
 import { ItemSearchWidget } from "./widget.js";
@@ -172,7 +172,7 @@ interface SelectedItem {
 }
 
 function itemKey(item: BaseType) {
-  return item.namespace + ":" + item.refName;
+  return comparisonKey(item, AppConfig().game);
 }
 
 function useSelectedItems() {
@@ -242,7 +242,8 @@ import { shallowRef, nextTick, onMounted, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { usePoeninja, formatChaosOrDivineAmount } from "@/web/background/Prices";
 import { Host } from "@/web/background/IPC";
-import { ParsedItem } from "@/parser";
+import { ItemCategory, ParsedItem } from "@/parser";
+import { createVirtualItem } from "@/parser/ParsedItem";
 
 import UiItemImg from "@/web/ui/UiItemImg.vue";
 import CoreCurrencyImg from "@/web/ui/CoreCurrencyImg.vue";
@@ -278,7 +279,7 @@ const starred = computed(() => items.value.map(item => {
   }
   const implicit = implicits.length === 1 ? implicits[0] : implicits.find(option => option.variant === item.implicitVariant);
   let quote;
-  if (AppConfig().game === "poe1" && rawItem) {
+  if (rawItem && (AppConfig().game === "poe1" || rawItem.category === ItemCategory.Tablet)) {
     const details = getDetailsId(rawItem, implicits);
     quote = details && findPriceByQuery(details);
   } else if (info.viscera) {
@@ -311,9 +312,18 @@ function isUnique(item: SelectedItem) {
   return ns === 'UNIQUE' || ns.startsWith('Unique') || item.info.unique != null;
 }
 
+function canCheckListings(item: SelectedItem) {
+  if (isUnique(item)) return Boolean(item.rawItem || item.info.unique);
+  return AppConfig().game === "poe2" && !item.info.unlisted && Boolean(item.info.craftable || item.info.tradeTag);
+}
+
 function triggerPriceCheck(item: SelectedItem) {
   let clipboardText = "";
-  if (item.rawItem) {
+  let parsed = item.rawItem;
+  if (!isUnique(item) && (!parsed || parsed.info.refName !== item.info.refName)) {
+    // Search the chosen trade type without inventing a rarity or gem level.
+    parsed = createVirtualItem({ info: item.info, name: item.info.name });
+  } else if (item.rawItem) {
     clipboardText = item.rawItem.rawText;
   } else {
     const base = item.info.unique && ITEM_BY_REF("ITEM", item.info.unique.base)?.[0];
@@ -322,7 +332,7 @@ function triggerPriceCheck(item: SelectedItem) {
       _$.ITEM_CLASS + (base.craftable?.category ?? "Equipment"),
       _$.RARITY + _$.RARITY_UNIQUE,
       item.info.name,
-      base.name,
+      AppConfig().game === "poe2" ? base.refName : base.name,
     ].join("\n");
   }
 
@@ -334,7 +344,7 @@ function triggerPriceCheck(item: SelectedItem) {
       position: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
       focusOverlay: false,
       isManual: true,
-      item: item.rawItem,
+      item: parsed,
     }
   });
 
@@ -380,15 +390,16 @@ function toggleMatch(item: BaseType) {
 const searchIndex = computed(() => {
   const catalogue = itemCatalogue.value;
   const available = new Map<string, BaseType>();
+  const poe2 = AppConfig().game === "poe2";
   for (const [key, item] of catalogue.entries) {
-    if (AppConfig().game === "poe1" || catalogue.exchange.has(item.refName)) available.set(key, item);
+    if (!poe2 || !item.unlisted || catalogue.exchange.has(item.refName)) available.set(key, item);
   }
   for (const { ns, name } of marketItems.value) {
     const namespace = (ns === "SkillGem" ? "GEM" : ns.startsWith("Unique") ? "UNIQUE" : ns) as BaseType["namespace"];
     const key = namespace + ":" + name;
     if (!available.has(key)) available.set(key, catalogue.entries.get(key) ?? catalogueItem({ namespace, name }));
   }
-  return indexCatalogue(available.values());
+  return indexCatalogue(available.values(), poe2 ? catalogue.uniquesByBase : undefined);
 });
 const results = computed(() => searchCatalogue(searchIndex.value, searchValue.value));
 
@@ -404,6 +415,7 @@ function itemKind(item: BaseType) {
   if (item.namespace === "GEM") return "Gem";
   if (item.namespace === "DIVINATION_CARD") return "Divination card";
   if (item.namespace === "CAPTURED_BEAST") return "Captured beast";
+  if (item.augment) return ItemCategory.Augment;
   return item.craftable?.category || (item.tradeTag ? "Trade item" : "Base item");
 }
 
@@ -420,8 +432,7 @@ onMounted(() => {
     selectItem(exchangeItem(parsedItem) ?? parsedItem.info, { rawItem: parsedItem });
     if (parsedItem.isUnidentified && parsedItem.info.unique) {
       nextTick(() => {
-        if (document.hasFocus()) selectedRows.value.find(row => row.dataset.namespace === "UNIQUE" &&
-          row.dataset.name === parsedItem.info.refName)?.focus();
+        if (document.hasFocus()) selectedRows.value.find(row => row.dataset.itemKey === itemKey(parsedItem.info))?.focus();
       });
     }
   };

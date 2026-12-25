@@ -57,7 +57,12 @@ const CAT_POE2 = new Map([
 ]);
 
 const CAT_POE1 = new Map(CAT_POE2);
+CAT_POE2.set(ItemCategory.TowerShield, "armour.towershield");
+CAT_POE2.set(ItemCategory.CrestShield, "armour.crestshield");
+CAT_POE2.set(ItemCategory.Targe, "armour.targe");
 CAT_POE1.set(ItemCategory.Talisman, "accessory.amulet");
+CAT_POE2.set(ItemCategory.Trap, "weapon.trap");
+CAT_POE2.set(ItemCategory.Charm, "flask.charm");
 
 export function getCategoryToTradeId() {
   return AppConfig()?.game === "poe1" ? CAT_POE1 : CAT_POE2;

@@ -124,6 +124,11 @@
     "has_elemental_lightning_affix": "Relampago"
   },
   "item_category": {
+    "weapon_trap": "Trampa",
+    "armour_towershield": "Escudo torre",
+    "armour_targe": "Targe",
+    "armour_crestshield": "Escudo heráldico",
+    "flask_charm": "Vial",
     "prop": "Categoría: {0}",
     "map": "Mapa",
     "jewel_abyss": "Joya del Abismo",

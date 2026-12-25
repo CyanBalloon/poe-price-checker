@@ -119,6 +119,11 @@
     "deadly": "Mortal"
   },
   "item_category": {
+    "weapon_trap": "Armadilha",
+    "armour_towershield": "Escudo Torreão",
+    "armour_targe": "Tarja",
+    "armour_crestshield": "Escudo-brasão",
+    "flask_charm": "Patuá",
     "prop": "Categoria: {0}",
     "map": "Mapa",
     "jewel_abyss": "Joia do Abismo",

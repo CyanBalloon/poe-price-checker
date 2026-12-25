@@ -4,6 +4,8 @@
 
 [**Download for Windows x64**](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.20/poe-price-checker-setup-1.1.20.exe) · [Portable edition](https://github.com/CyanBalloon/poe-price-checker/releases/download/v1.1.20/poe-price-checker-1.1.20.exe) · [Website](https://poe2pricechecker.com/) · [v1.1.20 release notes](https://github.com/CyanBalloon/poe-price-checker/releases/tag/v1.1.20)
 
+> **Playing PoE2 1.0?** The [Conquerors of Wraeclast update](#poe2-10-and-conquerors-of-wraeclast) is on `main`. To use it now, [run from source](#run-from-source). The Windows downloads above are the earlier v1.1.20 release.
+
 [![A Warlord-influenced Astral Plate in the PoE1 Price Check tab, with modifier filters and sample trade listings](docs/public/images/poe1-warlord-price.webp)](docs/public/images/poe1-warlord-price.webp)
 
 *Doom Carapace, a Warlord-influenced Astral Plate in PoE1. The Price Check screenshot uses sample prices.*
@@ -17,6 +19,20 @@
 For a worked example, follow the [PoE1 guide to chaos, divines and modifier filters](https://poe2pricechecker.com/poe1-price-checker/) or the [PoE2 guide to checking gear and looking up uniques](https://poe2pricechecker.com/poe2-price-checker/).
 
 Open **Settings → Application** to check for updates, download them, and restart. The installed and portable Windows editions both update in place. Turn off **Automatic updates** to choose when to download. Portable users on v1.1.1 or earlier need to replace their executable once to get the in-app updater.
+
+## PoE2 1.0 and Conquerors of Wraeclast
+
+Choose **PoE 2** and check the league in the toolbar. The checker remembers each game’s league separately. The update covers trade changes through **1.0.1 Hotfix 3** in all nine supported PoE2 languages.
+
+- **Compare unique variants.** Search for `Winter's Bite` in **Item Search** and select both Glass Shank and Runeforged Glass Shank. Choose **Check listings** on the base that matches yours. Runemastered and legacy variants also have separate entries.
+- **Price rare gear.** Compare swords, daggers and traps by DPS, sockets and granted skills. Targes, tower shields and crest shields each have their own trade category. You can also filter by Forgemarks, Bloodmarks and Runic Ward modifiers.
+- **Find new drops.** Look up Toxic Residue, Bat Idol or Crimson Iron by name. If you see **No estimate**, use **Check listings** to see what sellers are asking in your league.
+
+[![PoE2 Item Search comparing the Glass Shank and Runeforged Glass Shank versions of Winter’s Bite](docs/public/images/poe2-variants.webp)](docs/public/images/poe2-variants.webp)
+
+*Winter’s Bite in Conquerors of Wraeclast. Prices reflect the market when the screenshot was taken.*
+
+See the [PoE2 guide](https://poe2pricechecker.com/poe2-price-checker/) for a worked example and the [1.0 coverage notes](POE2-1.0.md) for data sources, regional differences and known exceptions.
 
 ## What changes when you switch games?
 
@@ -32,7 +48,7 @@ Each game remembers its own league. **Price Check** shows the selected count for
 | --- | --- |
 | [![PoE1 search matches beside selected items showing Divine and Chaos Orb prices](docs/public/images/poe1-search.webp)](docs/public/images/poe1-search.webp) | [![PoE2 welcome page with the lantern-lit crossing](docs/public/images/poe2-welcome.webp)](docs/public/images/poe2-welcome.webp) |
 
-All three screenshots were captured from the packaged Windows build. Select one to open it at full size.
+Select any screenshot to open it at full size.
 
 ## Language and settings
 
@@ -40,7 +56,9 @@ On Windows, PoE1 item previews can show inventory effects from your installed ga
 
 On Windows, the **Auto-clicker** switch is under **Settings → Shortcuts**. It starts off for fresh installs and upgrades from v1.1.0. Enabling it requires confirming a warning about the Path of Exile Terms of Use.
 
-PoE1 includes clipboard data for English, Russian, Traditional Chinese and Korean. Choose the matching client language in **Settings**. Other PoE1 language selections use the English data. Closing the window leaves the app in the system tray. Choose **Quit** from its tray menu to exit.
+Choose the language that matches your game client in **Settings**. Both games include clipboard data for English, Russian, Traditional Chinese and Korean. PoE2 also supports French, German, Japanese, Portuguese and Spanish. Other PoE1 language selections use the English data.
+
+Closing the window leaves the app in the system tray. Choose **Quit** from its tray menu to exit.
 
 ## Run from source
 

@@ -15,7 +15,8 @@
             <select aria-label="Game" title="Game" :value="gameMode" @change="changeGame">
               <option v-for="game in games" :key="game.id" :value="game.id">{{ game.label }}</option>
             </select>
-            <select v-model="selectedLeague" :disabled="leagueLoading || !tradeLeagues.length" aria-label="League" title="League">
+            <select v-model="selectedLeague" :disabled="leagueLoading || !tradeLeagues.length" aria-label="League"
+              :title="tradeLeagues.find(league => league.id === selectedLeague)?.text || selectedLeague || 'League'">
               <option value="" disabled>{{ leagueLoading ? 'Loading leagues…' : 'Select league' }}</option>
               <option v-if="unlistedLeague" :value="selectedLeague">{{ selectedLeague }}</option>
               <option v-for="league in tradeLeagues" :key="league.id" :value="league.id">{{ league.text }}</option>
@@ -370,7 +371,8 @@ export default defineComponent({
       const item = parseClipboard(text).unwrapOr(null);
       manualItemText.value = "";
       isPasteCollapsed.value = true;
-      const uniqueShortcut = fromHotkey && gameMode.value === "poe2" && item?.rarity === ItemRarity.Unique && !item.isUnidentified;
+      const uniqueShortcut = fromHotkey && gameMode.value === "poe2" && item?.rarity === ItemRarity.Unique &&
+        !item.isUnidentified && !item.uniqueBaseChoices;
       if (item && itemSearchWidgetConfig.value && (exchangeItem(item) || uniqueShortcut)) {
         activeTab.value = "search";
         nextTick(() => window.dispatchEvent(new CustomEvent("add-search-item", { detail: item })));

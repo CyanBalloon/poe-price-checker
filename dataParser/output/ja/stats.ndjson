@@ -1930,3 +1930,4 @@
 {"ref": "Zarokh, the Temporal drops Temporalis", "better": 1, "matchers": [{"string": "永遠なるザロクはテンポラリスをドロップする"}], "trade": {"ids": {"sanctum": ["sanctum.stat_2469854926"]}}, "id": "map_sanctum_boss_drop_unique_2"}
 {"ref": "Zarokh, the Temporal drops an additional Barya", "better": 1, "matchers": [{"string": "永遠なるザロクは追加で#枚のバリャをドロップする"}, {"string": "永遠なるザロクは追加で1枚のバリャをドロップする", "value": 1}], "trade": {"ids": {"sanctum": ["sanctum.stat_3878191575"]}}, "id": "map_lycia2_drop_additional_sanctum_key"}
 {"ref": "Zarokh, the Temporal takes #% more Damage", "better": 1, "matchers": [{"string": "永遠なるザロクの受けるダメージが#%上昇する"}, {"string": "永遠なるザロクの受けるダメージが#%低下する", "negate": true}], "trade": {"ids": {"sanctum": ["sanctum.stat_2226900052"]}}, "id": "map_lycia2_damage_taken_+%_final"}
+{"ref": "Grants Skill: Shrapnel Trap", "better": 1, "matchers": [{"string": "スキルを付与: シュラプネルトラップ"}], "trade": {"ids": {}}}

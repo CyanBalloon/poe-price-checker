@@ -62,7 +62,7 @@ export function createPresets(
       (!item.info.craftable && item.rarity !== ItemRarity.Unique) ||
       item.isUnidentified ||
       item.rarity === ItemRarity.Normal ||
-      (item.category === ItemCategory.Flask &&
+      ((item.category === ItemCategory.Flask || item.category === ItemCategory.Charm) &&
         item.rarity !== ItemRarity.Unique) ||
       (item.category === ItemCategory.Relic &&
         item.rarity !== ItemRarity.Unique) ||

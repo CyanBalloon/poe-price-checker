@@ -11,10 +11,11 @@ import {
 import { stat, StatBetter } from "@/assets/data";
 import { ARMOUR, WEAPON, ItemCategory } from "@/parser/meta";
 import { ParsedItem } from "@/parser";
+import { AppConfig } from "@/web/Config";
 import { ModifierType, StatRoll, StatSource } from "@/parser/modifiers";
 import {
   FilterTag,
-  INTERNAL_TRADE_IDS,
+  ELEMENTAL_AFFIX_IDS,
   InternalTradeId,
   ItemIsElementalModifier,
   StatFilter,
@@ -268,19 +269,19 @@ function weaponProps(ctx: FiltersCreationContext) {
   if (item.weaponELEMENTAL) {
     const elementalInfo: Record<string, StatFilterRoll> = {};
     if (fireDps.value !== 0)
-      elementalInfo[INTERNAL_TRADE_IDS[13]] = shortRollToFilter(
+      elementalInfo[ELEMENTAL_AFFIX_IDS[ItemIsElementalModifier.Fire]] = shortRollToFilter(
         fireDps,
         ctx.searchInRange,
         item,
       );
     if (coldDps.value !== 0)
-      elementalInfo[INTERNAL_TRADE_IDS[14]] = shortRollToFilter(
+      elementalInfo[ELEMENTAL_AFFIX_IDS[ItemIsElementalModifier.Cold]] = shortRollToFilter(
         coldDps,
         ctx.searchInRange,
         item,
       );
     if (lightningDps.value !== 0)
-      elementalInfo[INTERNAL_TRADE_IDS[15]] = shortRollToFilter(
+      elementalInfo[ELEMENTAL_AFFIX_IDS[ItemIsElementalModifier.Lightning]] = shortRollToFilter(
         lightningDps,
         ctx.searchInRange,
         item,
@@ -315,7 +316,7 @@ function weaponProps(ctx: FiltersCreationContext) {
     );
 
     if (Object.keys(elementalInfo).length) {
-      elementalInfo[INTERNAL_TRADE_IDS[12]] = elementalFilter.roll!;
+      elementalInfo[ELEMENTAL_AFFIX_IDS[ItemIsElementalModifier.Any]] = elementalFilter.roll!;
       elementalFilter.additionalInfo = {
         elementalInfo,
       };
@@ -606,6 +607,9 @@ function isSingleAttrArmour(item: ParsedItem) {
 
 function isPdpsImportant(item: ParsedItem) {
   switch (item.category) {
+    case ItemCategory.Dagger:
+      return AppConfig()?.game === "poe2";
+    case ItemCategory.Trap:
     case ItemCategory.OneHandedAxe:
     case ItemCategory.TwoHandedAxe:
     case ItemCategory.OneHandedSword:

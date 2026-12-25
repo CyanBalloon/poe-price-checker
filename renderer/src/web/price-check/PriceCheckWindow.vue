@@ -554,7 +554,8 @@ export default defineComponent({
       showUnidentifiedResolver: computed(() => {
         if (!item.value?.isOk()) return false;
         const parsed = item.value.value;
-        return parsed.rarity === ItemRarity.Unique && parsed.isUnidentified && !parsed.info.unique;
+        return !!parsed.uniqueBaseChoices ||
+          (parsed.rarity === ItemRarity.Unique && parsed.isUnidentified && !parsed.info.unique);
       }),
       itemEditorAvailable: computed(() => {
         if (!item.value?.isOk()) return false;

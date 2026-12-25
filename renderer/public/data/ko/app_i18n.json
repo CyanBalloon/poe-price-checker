@@ -107,6 +107,11 @@
     "deadly": "치명적"
   },
   "item_category": {
+    "weapon_trap": "덫",
+    "armour_towershield": "타워 실드",
+    "armour_targe": "타지",
+    "armour_crestshield": "문장 방패",
+    "flask_charm": "호신부",
     "prop": "유형: {0}",
     "map": "지도",
     "jewel_abyss": "심연 주얼",

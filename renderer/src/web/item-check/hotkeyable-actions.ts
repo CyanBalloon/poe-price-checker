@@ -36,6 +36,7 @@ const POE2DB_CONVERSIONS = new Map([
   [ItemCategory.TwoHandedMace, "Two_Hand_Maces"],
   [ItemCategory.Warstaff, "Quarterstaves"],
   [ItemCategory.Crossbow, "Crossbows"],
+  [ItemCategory.Trap, "Traps"],
   [ItemCategory.Talisman, "Talismans"],
   // Jewelery
   [ItemCategory.Amulet, "Amulets"],
@@ -49,6 +50,9 @@ const POE2DB_CONVERSIONS = new Map([
   // offhand
   [ItemCategory.Quiver, "Quivers"],
   [ItemCategory.Shield, "Shields"],
+  [ItemCategory.TowerShield, "Tower_Shields"],
+  [ItemCategory.CrestShield, "Crest_Shields"],
+  [ItemCategory.Targe, "Targes"],
   [ItemCategory.Focus, "Foci"],
   [ItemCategory.Buckler, "Bucklers"],
   // Jewels

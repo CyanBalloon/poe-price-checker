@@ -128,6 +128,11 @@
     "deadly": "Mortel"
   },
   "item_category": {
+    "weapon_trap": "Piège",
+    "armour_towershield": "Pavois",
+    "armour_targe": "Targe",
+    "armour_crestshield": "Écu",
+    "flask_charm": "Charme",
     "prop": "Catégorie : {0}",
     "map": "Carte",
     "jewel_abyss": "Joyau abyssal",

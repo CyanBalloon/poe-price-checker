@@ -6,7 +6,7 @@ const PROXY_HOSTS = [
   { host: "www.pathofexile.com" },
   { host: "ru.pathofexile.com" },
   { host: "pathofexile.tw" },
-  { host: "poe.game.daum.net" },
+  { host: "poe.kakaogames.com" },
   { host: "jp.pathofexile.com" },
   { host: "de.pathofexile.com" },
   { host: "es.pathofexile.com" },

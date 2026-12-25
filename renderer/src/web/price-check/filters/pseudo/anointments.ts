@@ -13,6 +13,9 @@ const EMOTIONS = [
   "Concentrated Liquid Fear",
   "Concentrated Liquid Suffering",
   "Concentrated Liquid Isolation",
+  "Potent Liquid Contempt",
+  "Potent Liquid Ferocity",
+  "Potent Liquid Melancholy",
 ];
 
 export function decodeOils(calc: StatCalculated): string[] | undefined {
@@ -49,7 +52,7 @@ export function applyAnointmentRules(filters: StatFilter[], item: ParsedItem) {
     anointment.disabled = false;
   } else if (itemIsModifiable(item)) {
     const oils = anointment.oils!;
-    if (!oils.includes("Concentrated Liquid Isolation")) {
+    if (!oils.some(oil => oil === "Concentrated Liquid Isolation" || oil?.startsWith("Potent Liquid "))) {
       anointment.hidden = "filters.hide_anointment";
       anointment.disabled = true;
     }

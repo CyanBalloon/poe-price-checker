@@ -9,7 +9,7 @@ import {
   ITEM_BY_TRANSLATED,
   TRADE_ITEM_BY_REF,
 } from "@/assets/data";
-import { ModifierType, StatCalculated, sumStatsByModType } from "./modifiers";
+import { ModifierType, sumStatsByModType } from "./modifiers";
 import {
   linesToStatStrings,
   tryParseTranslation,
@@ -292,7 +292,14 @@ function findInDatabase(item: ParserState) {
     } else if (item.baseType) {
       const baseInfo = ITEM_BY_TRANSLATED("ITEM", item.baseType);
       if (baseInfo?.length) {
-        info = info.filter((info) => info.unique!.base === baseInfo[0].refName);
+        // Different 1.0 bases can have identical translated names. Resolve
+        // against the variants of this unique before accepting a base.
+        info = info.filter(variant => variant.unique!.base === baseInfo[0].refName ||
+          ITEM_BY_REF("ITEM", variant.unique!.base)?.[0].name === item.baseType);
+        if (!info.length) return err("item.unknown");
+        if (!(_$.MAP_TIER instanceof RegExp) && new Set(info.map(v => v.unique!.base)).size > 1) {
+          item.uniqueBaseChoices = info;
+        }
       }
     }
   }
@@ -305,15 +312,12 @@ function findInDatabase(item: ParserState) {
     if (item.info.craftable) {
       item.category = item.info.craftable.category;
     } else if (item.info.unique) {
-      item.category = ITEM_BY_REF(
-        "ITEM",
-        item.info.unique.base,
-      )![0].craftable!.category;
+      item.category = ITEM_BY_REF("ITEM", item.info.unique.base)?.[0].craftable?.category;
     }
   }
 
-  // Override charm since its flask in trade
-  if (item.category === ItemCategory.Charm) {
+  // PoE2 has a dedicated flask.charm trade category.
+  if (_$.MAP_TIER instanceof RegExp && item.category === ItemCategory.Charm) {
     item.category = ItemCategory.Flask;
   }
 }
@@ -755,6 +759,7 @@ function parseStackSize(section: string[], item: ParsedItem) {
   if (
     item.rarity !== ItemRarity.Normal &&
     item.category !== ItemCategory.Currency &&
+    !item.info.tradeTag &&
     item.category !== ItemCategory.DivinationCard &&
     item.category !== ItemCategory.MapFragment
   ) {
@@ -780,27 +785,11 @@ function parseAugmentSockets(section: string[], item: ParsedItem) {
   performance.mark("parseAugmentSockets");
   if (_$.MAP_TIER instanceof RegExp) return "PARSER_SKIPPED";
   const categoryMax = getMaxSockets(item);
-  const armourOrWeapon =
-    categoryMax &&
-    (isArmourOrWeaponOrCaster(item.category) ||
-      item.info.refName === "Darkness Enthroned");
-  if (!armourOrWeapon) return "PARSER_SKIPPED";
+  if (!categoryMax) return "PARSER_SKIPPED";
   if (section[0].startsWith(_$.SOCKETS)) {
     const sockets = section[0].slice(_$.SOCKETS.length).trimEnd();
     const current = sockets.split("S").length - 1;
-    if (!itemIsModifiable(item)) {
-      item.augmentSockets = {
-        empty: 0,
-        current,
-        normal: categoryMax,
-      };
-    } else {
-      item.augmentSockets = {
-        empty: 0,
-        current,
-        normal: categoryMax,
-      };
-    }
+    item.augmentSockets = { empty: 0, current, normal: categoryMax };
 
     return "SECTION_PARSED";
   }
@@ -910,9 +899,16 @@ function parseArmour(section: string[], item: ParsedItem) {
   return isParsed;
 }
 
+function weaponDamageRange(range: string): number {
+  return getRollOrMinmaxAvg(
+    range.split(_$.HYPHEN).map(value => Number(value.replace(/[^\d]/g, ""))),
+  );
+}
+
 function parseWeapon(section: string[], item: ParsedItem) {
   performance.mark("parseWeapon");
   let isParsed: SectionParseResult = "SECTION_SKIPPED";
+  const damageLabels = [_$.ELEMENTAL_DAMAGE, _$.FIRE_DAMAGE, _$.COLD_DAMAGE, _$.LIGHTNING_DAMAGE];
 
   for (const line of section) {
     if (line.startsWith(_$.CRIT_CHANCE)) {
@@ -928,87 +924,20 @@ function parseWeapon(section: string[], item: ParsedItem) {
       continue;
     }
     if (line.startsWith(_$.PHYSICAL_DAMAGE)) {
-      item.weaponPHYSICAL = getRollOrMinmaxAvg(
-        line
-          .slice(_$.PHYSICAL_DAMAGE.length)
-          .split(_$.HYPHEN)
-          .map((str) => parseInt(str.replace(/[^\d]/g, ""), 10)),
-      );
+      item.weaponPHYSICAL = weaponDamageRange(line.slice(_$.PHYSICAL_DAMAGE.length));
       isParsed = "SECTION_PARSED";
       continue;
     }
-    if (line.startsWith(_$.ELEMENTAL_DAMAGE)) {
-      item.weaponELEMENTAL = line
-        .slice(_$.ELEMENTAL_DAMAGE.length)
-        .split(", ")
-        .map((element) =>
-          getRollOrMinmaxAvg(
-            element
-              .split(_$.HYPHEN)
-              .map((str) => parseInt(str.replace(/[^\d]/g, ""), 10)),
-          ),
-        )
-        .reduce((sum, x) => sum + x, 0);
-
-      isParsed = "SECTION_PARSED";
-      continue;
-    }
-    if (line.startsWith(_$.FIRE_DAMAGE)) {
-      const fireDamage = line
-        .slice(_$.FIRE_DAMAGE.length)
-        .split(", ")
-        .map((element) =>
-          getRollOrMinmaxAvg(
-            element
-              .split(_$.HYPHEN)
-              .map((str) => parseInt(str.replace(/[^\d]/g, ""), 10)),
-          ),
-        )
-        .reduce((sum, x) => sum + x, 0);
-      if (item.weaponELEMENTAL) {
-        item.weaponELEMENTAL = fireDamage + item.weaponELEMENTAL;
-      } else {
-        item.weaponELEMENTAL = fireDamage;
-      }
-      isParsed = "SECTION_PARSED";
-      continue;
-    }
-    if (line.startsWith(_$.COLD_DAMAGE)) {
-      const coldDamage = line
-        .slice(_$.COLD_DAMAGE.length)
-        .split(", ")
-        .map((element) =>
-          getRollOrMinmaxAvg(
-            element
-              .split(_$.HYPHEN)
-              .map((str) => parseInt(str.replace(/[^\d]/g, ""), 10)),
-          ),
-        )
-        .reduce((sum, x) => sum + x, 0);
-      if (item.weaponELEMENTAL) {
-        item.weaponELEMENTAL = coldDamage + item.weaponELEMENTAL;
-      } else {
-        item.weaponELEMENTAL = coldDamage;
-      }
-      isParsed = "SECTION_PARSED";
-      continue;
-    }
-    if (line.startsWith(_$.LIGHTNING_DAMAGE)) {
-      const lightningDamage = line
-        .slice(_$.LIGHTNING_DAMAGE.length)
-        .split(", ")
-        .map((element) =>
-          getRollOrMinmaxAvg(
-            element
-              .split(_$.HYPHEN)
-              .map((str) => parseInt(str.replace(/[^\d]/g, ""), 10)),
-          ),
-        )
-        .reduce((sum, x) => sum + x, 0);
-      if (item.weaponELEMENTAL) {
-        item.weaponELEMENTAL = lightningDamage + item.weaponELEMENTAL;
-      } else {
-        item.weaponELEMENTAL = lightningDamage;
+    // Some 1.0 bases (e.g. Storm Dagger) have elemental damage without an
+    // added-damage modifier. Prefer the copied totals, including innate damage.
+    const label = damageLabels.find(prefix => line.startsWith(prefix));
+    if (label) {
+      for (const range of line.slice(label.length).split(", ")) {
+        const damage = weaponDamageRange(range);
+        item.weaponELEMENTAL = (item.weaponELEMENTAL ?? 0) + damage;
+        if (label === _$.FIRE_DAMAGE || range.includes("(fire)")) item.weaponFIRE = damage;
+        if (label === _$.COLD_DAMAGE || range.includes("(cold)")) item.weaponCOLD = damage;
+        if (label === _$.LIGHTNING_DAMAGE || range.includes("(lightning)")) item.weaponLIGHTNING = damage;
       }
       isParsed = "SECTION_PARSED";
       continue;
@@ -1161,6 +1090,22 @@ export function parseModifiersPoe2(section: string[], item: ParsedItem) {
       STAT_BY_MATCH_STR(normalizeMapInfluenceText(text))?.stat.trade.ids.implicit?.some(isMapInfluenceId);
     for (let index = 0; index < section.length; index++) {
       let { modType, lines } = parseModType([section[index]]);
+      // A copied PoE2 modifier can wrap across lines. Only consume a
+      // continuation when the combined text matches a known translation.
+      if (!(_$.MAP_TIER instanceof RegExp) && modType !== ModifierType.Veiled &&
+          index + 1 < section.length &&
+          !tryParseTranslation({ string: lines[0], unscalable: false }, modType, item.category)) {
+        for (let end = index + 1; end < Math.min(index + 5, section.length); end++) {
+          const joined = parseModType(section.slice(index, end + 1));
+          const text = joined.lines.join("\n");
+          if (tryParseTranslation({ string: text, unscalable: false }, joined.modType, item.category)) {
+            lines = joined.lines;
+            modType = joined.modType;
+            index = end;
+            break;
+          }
+        }
+      }
       if (isPoe1Map) {
         const pair = removeLinesEnding(section.slice(index, index + 2), IMPLICIT_LINE);
         if (pair.length === 2 && isMapInfluence(pair.join("\n"))) {
@@ -1277,34 +1222,14 @@ function parseModifiers(section: string[], item: ParsedItem) {
 }
 
 function applyAugmentSockets(item: ParsedItem) {
-  performance.mark("applyAugmentSockets");
-  // If we have any augment sockets
-  if (item.augmentSockets) {
-    // Count current mods that are of type Augment
-
-    const augmentMods = item.newMods.filter(
-      (mod) => mod.info.type === ModifierType.Augment,
-    );
-    const augmentStats = item.statsByType.filter(
-      (calc) => calc.type === ModifierType.Augment,
-    );
-    const augments = augmentMods
-      .map((mod) => {
-        const stat = augmentStats.find(
-          (stat) => stat.sources[0].stat === mod.stats[0],
-        );
-        if (!stat) return [];
-        return augmentCount(mod, stat);
-      })
-      .flat();
-
-    // HACK: fix since I can't detect how many exist due to augment tiers
-    const tempFix = augments.reduce((x, y) => x + y, 0) > 0;
-    const potentialEmptySockets = tempFix
-      ? 0
-      : Math.max(item.augmentSockets.normal, item.augmentSockets.current);
-    item.augmentSockets.empty = potentialEmptySockets;
-  }
+  const sockets = item.augmentSockets;
+  if (!sockets) return;
+  // One augment may contribute several stats, and several augments can
+  // combine into one roll. Never simulate replacing a socket-bound effect.
+  const occupied = item.newMods.some(mod => mod.info.type === ModifierType.Augment);
+  sockets.empty = occupied || !itemIsModifiable(item)
+    ? 0
+    : Math.max(sockets.normal, sockets.current);
 }
 
 function parseMirrored(section: string[], item: ParsedItem) {
@@ -1489,22 +1414,15 @@ function parseExceptional(item: ParserState) {
 }
 
 function parseRuneforged(item: ParserState) {
-  performance.mark("parseRuneforged");
-  if (item.rarity === ItemRarity.Unique && item.isUnidentified &&
-      itemCatalogue.value.uniquesByBase.has(item.name)) return;
-  if (
-    item.rarity === ItemRarity.Normal ||
-    item.rarity === ItemRarity.Magic ||
-    item.rarity === ItemRarity.Rare ||
-    item.rarity === ItemRarity.Unique
-  ) {
-    if (item.baseType && _$REF?.ITEM_RUNEFORGED?.test(item.baseType)) {
-      item.baseType = _$REF.ITEM_RUNEFORGED.exec(item.baseType)![1];
-    }
-    if (item.name && _$REF?.ITEM_RUNEFORGED?.test(item.name)) {
-      item.name = _$REF.ITEM_RUNEFORGED.exec(item.name)![1];
-    }
-  }
+  // Trade2 prices Runeforged bases separately. Only fall back to the
+  // underlying item when the upgraded base is missing from the catalogue.
+  if (!item.rarity || !_$REF?.ITEM_RUNEFORGED) return;
+  const key = item.baseType ? "baseType" : "name";
+  const base = item[key]!;
+  const match = _$REF.ITEM_RUNEFORGED.exec(base);
+  if (!match || ITEM_BY_REF("ITEM", base) || ITEM_BY_TRANSLATED("ITEM", base)) return;
+  if (item.rarity === ItemRarity.Magic && magicBasetype(base)) return;
+  item[key] = match[1];
 }
 
 function parseCategoryByHelpText(section: string[], item: ParsedItem) {
@@ -1761,6 +1679,7 @@ function parseStatsFromMod(
     // fully skip builtin skills
     if (
       parsedStat?.stat.ref === "Grants Skill: Parry" ||
+      parsedStat?.stat.ref === "Grants Skill: Shrapnel Trap" ||
       parsedStat?.stat.ref === "Grants Skill: Raise Shield" ||
       parsedStat?.stat.ref === "Grants Skill: Spear Throw"
     ) {
@@ -1808,40 +1727,20 @@ function transformToLegacyModifiers(item: ParsedItem) {
 }
 
 function applyElementalAdded(item: ParsedItem) {
-  if (item.weaponELEMENTAL && item.rarity !== "Unique") {
-    const knownRefs = new Set<string>([
-      "Adds # to # Lightning Damage",
-      "Adds # to # Cold Damage",
-      "Adds # to # Fire Damage",
-    ]);
+  if (!item.weaponELEMENTAL || item.rarity === ItemRarity.Unique) return;
 
-    item.statsByType.forEach((calc) => {
-      if (knownRefs.has(calc.stat.ref)) {
-        for (const source of calc.sources) {
-          if (calc.stat.ref === "Adds # to # Lightning Damage") {
-            if (item.weaponLIGHTNING) {
-              item.weaponLIGHTNING =
-                source.contributes!.value + item.weaponLIGHTNING;
-            } else {
-              item.weaponLIGHTNING = source.contributes!.value;
-            }
-          } else if (calc.stat.ref === "Adds # to # Cold Damage") {
-            if (item.weaponCOLD) {
-              item.weaponCOLD = source.contributes!.value + item.weaponCOLD;
-            } else {
-              item.weaponCOLD = source.contributes!.value;
-            }
-          } else if (calc.stat.ref === "Adds # to # Fire Damage") {
-            if (item.weaponFIRE) {
-              item.weaponFIRE = source.contributes!.value + item.weaponFIRE;
-            } else {
-              item.weaponFIRE = source.contributes!.value;
-            }
-          }
-        }
-      }
-    });
+  // Fall back to modifiers when a combined elemental line lacks type labels.
+  function addedDamage(ref: string) {
+    let total = 0;
+    for (const calc of item.statsByType) {
+      if (calc.stat.ref !== ref) continue;
+      for (const source of calc.sources) total += source.contributes?.value ?? 0;
+    }
+    return total || undefined;
   }
+  item.weaponFIRE ??= addedDamage("Adds # to # Fire Damage");
+  item.weaponCOLD ??= addedDamage("Adds # to # Cold Damage");
+  item.weaponLIGHTNING ??= addedDamage("Adds # to # Lightning Damage");
 }
 
 function calcBasePercentile(item: ParsedItem) {
@@ -1925,6 +1824,7 @@ export function getMaxSockets(item: ParsedItem) {
     case ItemCategory.TwoHandedMace:
     case ItemCategory.TwoHandedSword:
     case ItemCategory.Crossbow:
+    case ItemCategory.Trap:
     case ItemCategory.Bow:
     case ItemCategory.Warstaff:
     case ItemCategory.Staff:
@@ -1932,6 +1832,9 @@ export function getMaxSockets(item: ParsedItem) {
       return 2;
     case ItemCategory.Helmet:
     case ItemCategory.Shield:
+    case ItemCategory.TowerShield:
+    case ItemCategory.CrestShield:
+    case ItemCategory.Targe:
     case ItemCategory.Gloves:
     case ItemCategory.Boots:
     case ItemCategory.OneHandedAxe:
@@ -1960,6 +1863,9 @@ export function isArmourOrWeaponOrCaster(
     case ItemCategory.Gloves:
     case ItemCategory.Helmet:
     case ItemCategory.Shield:
+    case ItemCategory.TowerShield:
+    case ItemCategory.CrestShield:
+    case ItemCategory.Targe:
     case ItemCategory.Focus:
     case ItemCategory.Buckler:
       return "armour";
@@ -1974,6 +1880,7 @@ export function isArmourOrWeaponOrCaster(
     case ItemCategory.TwoHandedMace:
     case ItemCategory.TwoHandedSword:
     case ItemCategory.Crossbow:
+    case ItemCategory.Trap:
     case ItemCategory.Bow:
     case ItemCategory.Warstaff:
     case ItemCategory.Spear:
@@ -1986,21 +1893,6 @@ export function isArmourOrWeaponOrCaster(
     default:
       return undefined;
   }
-}
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function augmentCount(mod: ParsedModifier, statCalc: StatCalculated): number {
-  if (mod.info.type !== ModifierType.Augment) return 0;
-  // HACK: fix since I can't detect how many exist due to augment tiers
-  // const augmentTradeId = statCalc.stat.trade.ids[ModifierType.Augment][0];
-  // const augmentSingle = AUGMENT_SINGLE_VALUE[augmentTradeId];
-
-  // // Calculate how many of this augment are in the item
-  // const augmentAppliedValue = statCalc.sources[0].contributes!.value;
-  // const augmentSingleValue = augmentSingle.values[0];
-  // const totalAugments = Math.floor(augmentAppliedValue / augmentSingleValue);
-
-  return 1;
 }
 
 export function replaceHashWithValues(template: string, values: number[]) {

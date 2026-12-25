@@ -81,6 +81,9 @@ export function getDetailsId(item: ParsedItem, marketImplicits: VisceraImplicit[
   if (item.rarity === ItemRarity.Unique) {
     return forUniqueItem(item);
   }
+  if (AppConfig()?.game === "poe2" && item.category === ItemCategory.Tablet) {
+    return { ns: item.info.namespace, name: item.info.refName, variant: item.rarity };
+  }
   if (isValuableBasetype(item)) {
     return forBasetype(item);
   }
@@ -140,17 +143,23 @@ function forBasetype(item: ParsedItem) {
 function forUniqueItem(item: ParsedItem) {
   if (!item.info.unique) return;
 
+  // PoE2 stash data distinguishes all unique bases, including flasks, relics
+  // and runeforged versions of the same weapon.
+  if (AppConfig()?.game === "poe2") {
+    return { ns: item.info.namespace, name: item.info.refName, variant: item.info.unique.base };
+  }
+
   return {
     ns: item.info.namespace,
     name: item.info.refName,
     variant: variant([
-      AppConfig()?.game === "poe1" ? getUniqueVariant(item) ?? null : null,
+      getUniqueVariant(item) ?? null,
       item.category === ItemCategory.Flask
         ? null
         : item.category === ItemCategory.SanctumRelic
           ? "Relic"
           : item.info.unique.base,
-      AppConfig()?.game === "poe1" && (item.gemSockets?.linked ?? 0) >= 5 ? item.gemSockets!.linked + "L" : null,
+      (item.gemSockets?.linked ?? 0) >= 5 ? item.gemSockets!.linked + "L" : null,
     ]),
   };
 }

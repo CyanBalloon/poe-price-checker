@@ -120,6 +120,7 @@ export interface ParsedItem {
     ultimatumHint?: "Victorious" | "Cowardly" | "Deadly";
   };
   info: BaseType;
+  uniqueBaseChoices?: BaseType[];
   rawText: string;
 }
 

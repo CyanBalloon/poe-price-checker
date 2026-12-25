@@ -237,16 +237,8 @@ export default defineComponent({
     function handleResize() {
       screenHeight.value = window.innerHeight;
     }
-    const isLineageSupport = computed(() => {
-      return props.item.category === ItemCategory.Gem && (props.item.info.icon?.includes('/Lineage') ?? false);
-    });
-
     const isListingsDisabled = computed(() => {
-      return AppConfig().game === "poe2" && (
-        props.item.category === ItemCategory.Currency ||
-        isLineageSupport.value ||
-        props.item.info.tradeTag != null
-      );
+      return AppConfig().game === "poe2" && props.item.info.unlisted === true;
     });
 
     onMounted(() => {

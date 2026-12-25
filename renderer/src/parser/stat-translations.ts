@@ -93,9 +93,8 @@ const PLACEHOLDER_MAP = [
   [[0], []],
   // 2 # -> max 2 #
   [[0, 1], [0], [1], []],
-  // 3 # -> max 2 #
-  [[0, 1, 2], [1, 2], [0, 2], [0, 1], [2], [1], [0]],
-  // 4 # -> max 2 #
+  // Some PoE2 uniques now have three or four variable rolls in one modifier.
+  [[0, 1, 2], [1, 2], [0, 2], [0, 1], [2], [1], [0], []],
   [
     [0, 1, 2, 3],
     [1, 2, 3],
@@ -108,6 +107,11 @@ const PLACEHOLDER_MAP = [
     [0, 3],
     [0, 2],
     [0, 1],
+    [3],
+    [2],
+    [1],
+    [0],
+    [],
   ],
 ];
 
@@ -364,36 +368,13 @@ function trySecondaryParseTranslation(stat: string, poe1Type?: ModifierType): Pa
     };
   }
 
-  let optionValue: number | undefined;
-  for (const type in tradeStat) {
-    const ids = tradeStat[type];
-    for (const id of ids) {
-      if (id.includes("|")) {
-        const parts = id.split("|");
-        const val = parseInt(parts[1], 10);
-        if (!isNaN(val)) {
-          optionValue = val;
-          break;
-        }
-      }
-    }
-    if (optionValue !== undefined) break;
-  }
-
-  // use naive stat
+  // Live PoE2 IDs already include the option (e.g. explicit.forgemarked|12).
+  // Setting trade.option would append it again when the query is built.
   const statLine: Stat = {
     ref: stat,
     better: StatBetter.PositiveRoll,
-    matchers: [
-      {
-        string: stat,
-        value: optionValue,
-      },
-    ],
-    trade: {
-      ids: tradeStat,
-      option: optionValue !== undefined ? true : undefined,
-    },
+    matchers: [{ string: stat }],
+    trade: { ids: tradeStat },
   };
 
   return { stat: statLine, translation: statLine.matchers[0] };

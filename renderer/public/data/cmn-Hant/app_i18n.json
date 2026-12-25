@@ -114,6 +114,11 @@
     "deadly": "致命"
   },
   "item_category": {
+    "weapon_trap": "陷阱",
+    "armour_towershield": "塔盾",
+    "armour_targe": "圓盾",
+    "armour_crestshield": "紋章盾",
+    "flask_charm": "護符",
     "prop": "類別：{0}",
     "map": "地圖",
     "jewel_abyss": "深淵珠寶",

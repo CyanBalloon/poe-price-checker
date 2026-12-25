@@ -276,6 +276,9 @@ describe("tryParseTranslation", () => {
     expect(result?.stat).not.toBe(OPTION_STAT);
     expect(result?.stat.trade.ids).toHaveProperty("explicit");
     expect(result?.stat.trade.ids.explicit).toHaveLength(1);
+    expect(result?.stat.trade.ids.explicit[0]).toBe("explicit.stat_3891355829|2");
+    expect(result?.stat.trade.option).toBeUndefined();
+    expect(result?.roll).toBeUndefined();
 
     expect(data.STAT_BY_MATCH_STR).toHaveBeenCalled();
     expect(data.TRADE_STAT_BY_MATCH_STR).toHaveBeenCalledOnce();
